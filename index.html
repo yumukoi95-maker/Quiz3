@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas I Spy: Grand Studio Edition</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #fbbf24;
+    --crimson: #e11d48;
+    --emerald: #10b981;
+    --midnight: #07142b;
+    --midnight-light: #0f294a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: radial-gradient(circle at 50% 0%, #163766 0%, #0a1b38 55%, #050d1e 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Fredoka', sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* Twinkling Fairy Lights */
+  .fairy-lights {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    height: 18px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    z-index: 40;
+    background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 100%);
+  }
+  .fairy-lights::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #1e293b;
+  }
+  .bulb {
+    width: 10px;
+    height: 14px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    margin-top: 3px;
+    animation: twinkle 1.8s infinite ease-in-out alternate;
+  }
+  .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation-delay: 0s; }
+  .bulb:nth-child(4n+2) { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; animation-delay: 0.45s; }
+  .bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation-delay: 0.9s; }
+  .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: 1.35s; }
+  @keyframes twinkle {
+    0% { opacity: 0.45; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1.1); }
+  }
+
+  /* Glass & Game Show Panels */
+  .studio-card {
+    background: linear-gradient(145deg, rgba(19, 44, 82, 0.88), rgba(9, 23, 48, 0.94));
+    border: 2px solid rgba(251, 191, 36, 0.25);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+  }
+  .btn-3d {
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.35), 0 8px 18px rgba(0,0,0,0.3);
+  }
+  .btn-3d:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-3d:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.35); }
+
+  /* I Spy Highlights */
+  @keyframes pulseRing {
+    0% { transform: scale(0.85); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.6; }
+    100% { transform: scale(0.85); opacity: 1; }
+  }
+  .ispy-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseRing 1s infinite ease-in-out;
+  }
+  .ispy-item {
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .ispy-item:hover {
+    filter: drop-shadow(0 0 6px #fbbf24);
+  }
+
+  /* Quiz SVG Animations */
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.7; filter: drop-shadow(0 0 6px #ef4444); }
+    50% { opacity: 1; filter: drop-shadow(0 0 18px #ef4444); }
+  }
+  .anim-float { animation: floatSlow 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-wiggle { animation: wiggle 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-glow { animation: glowPulse 1.5s ease-in-out infinite; }
+
+  /* Tie Breaker Animations */
+  @keyframes handBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-28px) scale(1.1); }
+  }
+  .rps-bounce { animation: handBounce 0.4s ease-in-out infinite; }
+  @keyframes giftShake {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    20% { transform: rotate(-6deg) scale(1.04); }
+    40% { transform: rotate(6deg) scale(1.04); }
+    60% { transform: rotate(-4deg) scale(1.02); }
+    80% { transform: rotate(4deg) scale(1.02); }
+  }
+  .gift-shake:hover { animation: giftShake 0.6s ease-in-out infinite; }
+  @keyframes diceTumble {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(90deg) scale(1.15); }
+    50% { transform: rotate(180deg) scale(0.95); }
+    75% { transform: rotate(270deg) scale(1.15); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+  .dice-rolling { animation: diceTumble 0.35s linear infinite; }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgba(251, 191, 36, 0.45); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(251, 191, 36, 0.75); }
+</style>
+</head>
+<body class="relative">
+
+<!-- Background Falling Snow Canvas -->
+<canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+<!-- Confetti / Fireworks Canvas -->
+<canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+<!-- Fairy Lights -->
+<div class="fairy-lights" id="fairyLights"></div>
+
+<!-- Top Navigation Studio Header -->
+<header class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b-2 border-amber-400/30 shadow-xl">
+  <div class="max-w-[1600px] mx-auto px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+    <!-- Brand -->
+    <div class="flex items-center gap-2.5">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 via-red-600 to-amber-500 flex items-center justify-center text-2xl shadow-lg border-2 border-amber-300">🎄</div>
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold leading-tight bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
+          CHRISTMAS I SPY
+        </h1>
+        <p class="text-[11px] sm:text-xs font-extrabold tracking-widest text-emerald-300 uppercase">Grand Studio Edition</p>
+      </div>
+    </div>
+
+    <!-- Mode Tabs -->
+    <nav class="flex flex-wrap items-center gap-1.5" id="mainNav">
+      <button onclick="switchView('setup')" data-view="setup" class="nav-btn btn-3d px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-200 border border-slate-600">⚙️ Teams</button>
+      <button onclick="switchView('ispy')" data-view="ispy" class="nav-btn btn-3d px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white border border-emerald-300">🔍 I Spy Arena</button>
+      <button onclick="switchView('quiz')" data-view="quiz" class="nav-btn btn-3d px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white border border-indigo-300">🌍 Picture Quiz</button>
+      <button onclick="switchView('tiebreaker')" data-view="tiebreaker" class="nav-btn btn-3d px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-600 text-white border border-rose-300">⚡ Tie-Breaker</button>
+      <button onclick="openPodium()" class="btn-3d px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 border border-yellow-200">🏆 Podium</button>
+    </nav>
+
+    <!-- Studio Controls -->
+    <div class="flex items-center gap-1.5">
+      <button onclick="triggerTeamShuffle()" class="btn-3d px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-fuchsia-500 via-purple-600 to-indigo-600 text-white border-2 border-fuchsia-300 flex items-center gap-1.5">
+        <span>🎲</span><span class="hidden md:inline">SHUFFLE NEXT TEAM!</span><span class="md:hidden">SHUFFLE</span>
+      </button>
+      <button onclick="toggleSFX()" id="btnSFX" title="Toggle Sound Effects" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-lg">🔊</button>
+      <button onclick="toggleBGM()" id="btnBGM" title="Toggle Holiday Music Box" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-lg">🎵</button>
+      <button onclick="toggleFullscreen()" title="Fullscreen" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-lg">⛶</button>
+      <button onclick="toggleLeaderboard()" title="Toggle Leaderboard" class="p-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-bold text-xs px-2.5">📊 Board</button>
+    </div>
+  </div>
+
+  <!-- Active Team & Round Progress Bar -->
+  <div class="bg-slate-900/90 border-t border-slate-700/70 px-3 py-1.5">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2" id="activeTeamBanner">
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 font-extrabold border border-amber-400/40">ACTIVE TURN</span>
+        <span class="font-bold text-slate-300">Click "🎲 SHUFFLE NEXT TEAM!" to pick a team!</span>
+      </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto max-w-full" id="roundProgressStrip"></div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Workspace + Collapsible Side Leaderboard -->
+<div class="relative z-10 max-w-[1600px] mx-auto px-3 py-4 flex flex-col lg:flex-row gap-4 items-start">
+
+  <!-- MAIN STAGE -->
+  <main class="flex-1 w-full min-w-0">
+
+    <!-- ==================== VIEW 1: TEAM SETUP ==================== -->
+    <section id="view-setup" class="studio-card rounded-3xl p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-700/80 pb-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-amber-300">🎅 Team Setup Studio (45 Students = 9 Teams of 5)</h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-1">Let each group choose their Captain, Team Name, and Mascot! Everything saves automatically.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center bg-slate-900/90 rounded-2xl p-1 border border-slate-700">
+            <button onclick="adjustTeamCount(-1)" class="w-9 h-9 rounded-xl bg-rose-600 hover:bg-rose-500 font-black text-xl">−</button>
+            <span class="px-3 font-extrabold text-amber-300 text-base"><span id="teamCountDisplay">9</span> Teams</span>
+            <button onclick="adjustTeamCount(1)" class="w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-black text-xl">+</button>
+          </div>
+          <button onclick="fillSampleTeams()" class="btn-3d px-3.5 py-2 rounded-xl bg-sky-600 text-white font-bold text-sm">✨ Fill Fun Sample Names</button>
+          <button onclick="clearTeamNames()" class="btn-3d px-3.5 py-2 rounded-xl bg-slate-700 text-slate-200 font-bold text-sm">🧹 Clear All</button>
+          <button onclick="confirmResetMatch()" class="btn-3d px-3.5 py-2 rounded-xl bg-rose-700 text-white font-bold text-sm">🔄 Reset Match</button>
+        </div>
+      </div>
+
+      <div id="teamSetupGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+      <div class="mt-6 flex flex-wrap justify-center gap-4">
+        <button onclick="switchView('ispy'); triggerTeamShuffle();" class="btn-3d px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-display text-xl sm:text-2xl border-2 border-emerald-200">
+          🚀 Start Game & Shuffle First Team!
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CHRISTMAS I SPY ARENA ==================== -->
+    <section id="view-ispy" class="hidden space-y-4">
+      <!-- Language Frame Banner -->
+      <div class="studio-card rounded-3xl p-4 bg-gradient-to-r from-emerald-950/90 via-slate-900/95 to-rose-950/90 border-amber-400/50">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300">🗣️ Classroom Language Frame</p>
+            <p class="text-slate-200 text-sm sm:text-base font-bold">Teacher asks: <span class="italic text-sky-300">"What illustrations can you see in this picture?"</span></p>
+            <div class="mt-1 flex flex-wrap items-center gap-2">
+              <span class="text-xl sm:text-3xl font-display text-white">
+                "I can see
+                <span id="frameCountBlank" class="inline-block min-w-[3rem] text-center px-2 py-0.5 rounded-xl bg-amber-400/20 border-2 border-dashed border-amber-300 text-amber-300">___</span>
+                <span id="frameItemName" class="text-emerald-300 underline decoration-wavy decoration-amber-400">Gingerbread Men</span>!"
+              </span>
+              <button onclick="speakLanguageFrame()" class="btn-3d px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-1">🔊 Pronounce</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setISpyTemplate('green')" id="btnTplGreen" class="btn-3d px-4 py-2.5 rounded-2xl font-extrabold text-sm bg-emerald-600 text-white border-2 border-emerald-300">🎄 Green Tree</button>
+            <button onclick="setISpyTemplate('red')" id="btnTplRed" class="btn-3d px-4 py-2.5 rounded-2xl font-extrabold text-sm bg-slate-800 text-slate-200 border-2 border-slate-600">🧦 Red Stocking</button>
+            <button onclick="openAnswerKeyModal()" class="btn-3d px-3.5 py-2.5 rounded-2xl font-extrabold text-sm bg-slate-800 text-amber-300 border border-amber-400/50">🔑 Teacher Key</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arena Grid: Controls + Interactive SVG Board -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+        <!-- Left Controls Panel -->
+        <div class="xl:col-span-4 studio-card rounded-3xl p-4 space-y-4">
+          <!-- Sub-Mode Toggle -->
+          <div class="grid grid-cols-2 gap-2 bg-slate-950/70 p-1.5 rounded-2xl border border-slate-700">
+            <button onclick="setISpySubMode('worksheet')" id="btnSubWorksheet" class="py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 text-slate-950">📝 Count & Reveal</button>
+            <button onclick="setISpySubMode('hunt')" id="btnSubHunt" class="py-2 rounded-xl font-extrabold text-xs sm:text-sm text-slate-300 hover:text-white">🎯 Click-to-Spot</button>
+          </div>
+
+          <!-- 12 Items Picker -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display text-lg text-amber-300">Choose an Item (12)</h3>
+              <button onclick="pickRandomISpyItem()" class="btn-3d px-3 py-1 rounded-xl bg-fuchsia-600 text-white font-extrabold text-xs">🎲 Random Item!</button>
+            </div>
+            <div id="ispyItemGrid" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- Worksheet Mode Controls -->
+          <div id="worksheetControls" class="bg-slate-950/70 rounded-2xl p-3.5 border border-slate-700 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-slate-300">Team's Count Guess:</span>
+              <div class="flex items-center gap-2">
+                <button onclick="adjustGuess(-1)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 font-black text-xl border border-slate-600">−</button>
+                <input type="number" id="ispyGuessInput" value="5" min="0" max="30" class="w-16 text-center text-2xl font-black bg-slate-900 border-2 border-amber-400 rounded-xl py-1 text-amber-300">
+                <button onclick="adjustGuess(1)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 font-black text-xl border border-slate-600">+</button>
+              </div>
+            </div>
+            <button onclick="checkISpyGuess()" class="btn-3d w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-display text-xl border-2 border-emerald-200">
+              ✅ CHECK & REVEAL!
+            </button>
+            <div id="ispyFeedback" class="hidden rounded-2xl p-3 text-center font-bold"></div>
+            <div class="flex gap-2">
+              <button onclick="awardEnglishBonus()" class="btn-3d flex-1 py-2 rounded-xl bg-sky-600 text-white font-extrabold text-xs sm:text-sm">🌟 +20 Great English!</button>
+              <button onclick="triggerTeamShuffle()" class="btn-3d flex-1 py-2 rounded-xl bg-purple-600 text-white font-extrabold text-xs sm:text-sm">🎲 Next Team</button>
+            </div>
+          </div>
+
+          <!-- Click-to-Spot Mode Controls -->
+          <div id="huntControls" class="hidden bg-slate-950/70 rounded-2xl p-3.5 border border-slate-700 space-y-3 text-center">
+            <p class="text-sm font-bold text-emerald-300">Click all matching <span id="huntTargetLabel" class="underline text-amber-300">items</span> on the picture!</p>
+            <div class="text-4xl font-display text-white">
+              <span id="huntFoundCount" class="text-amber-300">0</span> / <span id="huntTotalCount">6</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
+              <div id="huntProgressBar" class="bg-gradient-to-r from-amber-400 to-emerald-400 h-full transition-all duration-300" style="width:0%"></div>
+            </div>
+            <button onclick="resetHuntCurrent()" class="btn-3d px-4 py-2 rounded-xl bg-slate-700 text-white font-bold text-xs">🔄 Reset Hunt</button>
+          </div>
+        </div>
+
+        <!-- Right Interactive SVG Board -->
+        <div class="xl:col-span-8 studio-card rounded-3xl p-3 sm:p-4 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span id="boardTitleBadge" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-extrabold text-xs sm:text-sm">🎄 GREEN CHRISTMAS TREE TEMPLATE</span>
+              <span id="liveCountBadge" class="hidden px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-sm animate-bounce">COUNTING: 0</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="zoomBoard(0.2)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-xs">🔍+</button>
+              <button onclick="zoomBoard(-0.2)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-xs">🔍−</button>
+              <button onclick="resetBoardZoom()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-bold text-xs">Reset</button>
+            </div>
+          </div>
+
+          <div class="relative bg-gradient-to-b from-slate-50 to-sky-50 rounded-2xl border-4 border-amber-300/60 overflow-auto flex items-center justify-center min-h-[480px] sm:min-h-[580px] shadow-inner">
+            <div id="svgZoomWrapper" class="transition-transform duration-200 origin-center w-full max-w-[680px] p-2">
+              <svg id="ispySvgBoard" viewBox="0 0 600 680" class="w-full h-auto block"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: WORLD & FUNNY CHRISTMAS PICTURE QUIZ ==================== -->
+    <section id="view-quiz" class="hidden space-y-4">
+      <!-- Filter & Question Picker Bar -->
+      <div class="studio-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="setQuizFilter('all')" id="qFilter-all" class="btn-3d px-4 py-2 rounded-xl font-extrabold text-sm bg-amber-400 text-slate-950">✨ All Mix (30)</button>
+          <button onclick="setQuizFilter('world')" id="qFilter-world" class="btn-3d px-4 py-2 rounded-xl font-extrabold text-sm bg-slate-800 text-slate-200 border border-slate-600">🌍 World Christmas (20)</button>
+          <button onclick="setQuizFilter('funny')" id="qFilter-funny" class="btn-3d px-4 py-2 rounded-xl font-extrabold text-sm bg-slate-800 text-slate-200 border border-slate-600">😂 Funny Christmas (10)</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="pickRandomUnplayedQuiz()" class="btn-3d px-4 py-2 rounded-xl font-extrabold text-sm bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white">🎲 Random Unplayed</button>
+          <button onclick="toggleQuizGrid()" class="btn-3d px-4 py-2 rounded-xl font-extrabold text-sm bg-slate-800 text-amber-300 border border-amber-400/40">📋 Question Grid (<span id="quizCompletedCount">0</span>/30)</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Question Selector Grid -->
+      <div id="quizGridDrawer" class="hidden studio-card rounded-3xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-display text-lg text-amber-300">Select Any Picture Quiz</h3>
+          <button onclick="toggleQuizGrid()" class="text-slate-400 hover:text-white font-bold">✕ Close</button>
+        </div>
+        <div id="quizSelectorGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+      </div>
+
+      <!-- Main Quiz Stage -->
+      <div class="studio-card rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span id="quizCategoryBadge" class="px-3 py-1 rounded-full bg-indigo-500/30 border border-indigo-300 text-indigo-200 font-extrabold text-xs sm:text-sm">🌍 WORLD CHRISTMAS</span>
+            <span id="quizNumberBadge" class="px-3 py-1 rounded-full bg-slate-800 text-amber-300 font-extrabold text-xs sm:text-sm">#1 / 30</span>
+          </div>
+          <div id="quizSpeakingHint" class="text-xs sm:text-sm font-bold text-emerald-300 bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-400/40">
+            🗣️ Hint: "I can see..."
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Big Animated Cartoon SVG Frame -->
+          <div class="lg:col-span-6 bg-gradient-to-b from-sky-900 via-indigo-950 to-slate-900 rounded-3xl border-4 border-amber-400/70 p-2 shadow-2xl overflow-hidden">
+            <div id="quizSvgContainer" class="w-full aspect-[4/3] flex items-center justify-center"></div>
+          </div>
+
+          <!-- Question & 4 Big Answer Buttons -->
+          <div class="lg:col-span-6 space-y-4">
+            <h2 id="quizQuestionText" class="text-2xl sm:text-3xl font-display text-white leading-snug"></h2>
+            <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+            <!-- Feedback & Fun Fact Card -->
+            <div id="quizFeedbackBox" class="hidden rounded-2xl p-4 border-2 space-y-2">
+              <div id="quizFeedbackTitle" class="text-xl font-display"></div>
+              <p id="quizFunFact" class="text-sm sm:text-base text-slate-100 font-semibold"></p>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <button onclick="awardEnglishBonus()" class="btn-3d px-4 py-2 rounded-xl bg-sky-500 text-white font-extrabold text-sm">🌟 +20 English Bonus</button>
+                <button onclick="pickRandomUnplayedQuiz(); triggerTeamShuffle();" class="btn-3d px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-extrabold text-sm">🎲 Next Shuffled Team & Quiz →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: EPIC TIE-BREAKER ARENA ==================== -->
+    <section id="view-tiebreaker" class="hidden space-y-4">
+      <!-- Auto Tie Detector Banner -->
+      <div id="tieDetectorBanner" class="studio-card rounded-3xl p-4 border-rose-400/60 bg-gradient-to-r from-rose-950/90 via-slate-900 to-amber-950/90">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-display text-amber-300">⚡ EPIC TIE-BREAKER ARENA</h2>
+            <p id="tieStatusText" class="text-sm text-slate-200 font-bold">Select any two teams below or click a detected tie to battle!</p>
+          </div>
+          <div id="detectedTiesButtons" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Manual Team Selectors + Prize Selector -->
+        <div class="mt-4 pt-3 border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="tbTeamA" class="bg-slate-900 border-2 border-sky-400 rounded-xl px-3 py-2 font-extrabold text-white text-sm"></select>
+            <span class="font-display text-xl text-rose-400 px-1">VS</span>
+            <select id="tbTeamB" class="bg-slate-900 border-2 border-rose-400 rounded-xl px-3 py-2 font-extrabold text-white text-sm"></select>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-300 uppercase">Win Prize:</span>
+            <select id="tbPrizePts" class="bg-slate-900 border border-amber-400 rounded-xl px-3 py-1.5 font-extrabold text-amber-300 text-sm">
+              <option value="50">+50 PTS</option>
+              <option value="100" selected>+100 PTS</option>
+              <option value="150">+150 PTS</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Tie-Breaker Game Tabs -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button onclick="setTieGame('rps')" id="tbTab-rps" class="btn-3d py-3 px-2 rounded-2xl font-display text-sm sm:text-base bg-amber-400 text-slate-950">✊✌️🖐️ Rock-Paper-Scissors</button>
+        <button onclick="setTieGame('wheel')" id="tbTab-wheel" class="btn-3d py-3 px-2 rounded-2xl font-display text-sm sm:text-base bg-slate-800 text-slate-200 border border-slate-600">🎡 Lucky Wheel</button>
+        <button onclick="setTieGame('present')" id="tbTab-present" class="btn-3d py-3 px-2 rounded-2xl font-display text-sm sm:text-base bg-slate-800 text-slate-200 border border-slate-600">🎁 Mystery Present</button>
+        <button onclick="setTieGame('dice')" id="tbTab-dice" class="btn-3d py-3 px-2 rounded-2xl font-display text-sm sm:text-base bg-slate-800 text-slate-200 border border-slate-600">🎲 Giant Dice Duel</button>
+      </div>
+
+      <!-- GAME 1: ROCK PAPER SCISSORS -->
+      <div id="tbGame-rps" class="studio-card rounded-3xl p-5 text-center space-y-5">
+        <div class="flex justify-center gap-2">
+          <button onclick="setRPSMode('secret')" id="rpsModeSecret" class="px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white">🤫 Secret Pick Mode</button>
+          <button onclick="setRPSMode('chaos')" id="rpsModeChaos" class="px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 text-slate-300">⚡ Instant Chaos Roll</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <!-- Team A -->
+          <div class="bg-slate-950/70 rounded-2xl p-4 border-2 border-sky-400/50 space-y-3">
+            <h3 id="rpsNameA" class="font-display text-xl text-sky-300">Team A</h3>
+            <div id="rpsHandA" class="text-7xl py-3">✊</div>
+            <div id="rpsBtnsA" class="flex justify-center gap-2">
+              <button onclick="pickRPS('A','rock')" class="btn-3d p-3 rounded-xl bg-slate-800 hover:bg-sky-600 text-2xl">✊</button>
+              <button onclick="pickRPS('A','paper')" class="btn-3d p-3 rounded-xl bg-slate-800 hover:bg-sky-600 text-2xl">🖐️</button>
+              <button onclick="pickRPS('A','scissors')" class="btn-3d p-3 rounded-xl bg-slate-800 hover:bg-sky-600 text-2xl">✌️</button>
+            </div>
+            <p id="rpsStatusA" class="text-xs font-bold text-slate-400">Waiting for pick...</p>
+          </div>
+
+          <!-- Center Action -->
+          <div class="space-y-3">
+            <div id="rpsBanner" class="text-2xl sm:text-3xl font-display text-amber-300">READY TO BATTLE!</div>
+            <button onclick="shootRPS()" class="btn-3d px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-display text-2xl border-2 border-amber-200">
+              🔥 SHOOT!
+            </button>
+          </div>
+
+          <!-- Team B -->
+          <div class="bg-slate-950/70 rounded-2xl p-4 border-2 border-rose-400/50 space-y-3">
+            <h3 id="rpsNameB" class="font-display text-xl text-rose-300">Team B</h3>
+            <div id="rpsHandB" class="text-7xl py-3">✊</div>
+            <div id="rpsBtnsB" class="flex justify-center gap-2">
+              <button onclick="pickRPS('B','rock')" class="btn-3d p-3 rounded-xl bg-slate-800 hover:bg-rose-600 text-2xl">✊</button>
+              <button onclick="pickRPS('B','paper')" class="btn-3d p-3 rounded-xl bg-slate-800 hover:bg-rose-600 text-2xl">🖐️</button>
+              <button onclick="pickRPS('B','scissors')" class="btn-3d p-3 rounded-xl bg-slate-800 hover:bg-rose-600 text-2xl">✌️</button>
+            </div>
+            <p id="rpsStatusB" class="text-xs font-bold text-slate-400">Waiting for pick...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME 2: CHRISTMAS LUCKY WHEEL -->
+      <div id="tbGame-wheel" class="hidden studio-card rounded-3xl p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 flex flex-col items-center relative">
+            <div class="text-4xl -mb-3 z-10 drop-shadow-lg">🔻</div>
+            <canvas id="wheelCanvas" width="420" height="420" class="max-w-full h-auto rounded-full shadow-2xl border-4 border-amber-300"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-4 text-center">
+            <h3 class="font-display text-2xl text-amber-300">🎡 Christmas Lucky Wheel</h3>
+            <p class="text-sm text-slate-300 font-bold">Choose who is spinning, then hit SPIN! Points are awarded immediately to break the tie!</p>
+            <div class="flex justify-center gap-2">
+              <button onclick="setWheelSpinner('A')" id="wheelBtnA" class="btn-3d px-4 py-2 rounded-xl bg-sky-600 text-white font-extrabold text-sm">Spin: Team A</button>
+              <button onclick="setWheelSpinner('B')" id="wheelBtnB" class="btn-3d px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-extrabold text-sm">Spin: Team B</button>
+            </div>
+            <button onclick="spinLuckyWheel()" id="btnSpinWheel" class="btn-3d w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-500 text-slate-950 font-display text-2xl border-2 border-yellow-100">
+              🎡 SPIN THE WHEEL!
+            </button>
+            <div id="wheelResultBox" class="hidden rounded-2xl p-4 bg-slate-950/80 border-2 border-amber-400 text-xl font-display text-amber-300"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME 3: MYSTERY PRESENT PICK -->
+      <div id="tbGame-present" class="hidden studio-card rounded-3xl p-5 text-center space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-2xl text-amber-300">🎁 Mystery Present Pick!</h3>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-300">Who is picking?</span>
+            <button onclick="setPresentPicker('A')" id="presBtnA" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-xs">Team A</button>
+            <button onclick="setPresentPicker('B')" id="presBtnB" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs">Team B</button>
+            <button onclick="initPresents()" class="btn-3d px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">🔄 Reshuffle Boxes</button>
+          </div>
+        </div>
+        <div id="presentsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-5 py-4"></div>
+        <div id="presentResultMsg" class="text-xl font-display text-amber-300 min-h-[2rem]"></div>
+      </div>
+
+      <!-- GAME 4: GIANT CHRISTMAS DICE DUEL -->
+      <div id="tbGame-dice" class="hidden studio-card rounded-3xl p-5 text-center space-y-5">
+        <h3 class="font-display text-2xl text-amber-300">🎲 Giant Christmas Dice Duel!</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <div class="bg-slate-950/70 rounded-2xl p-5 border-2 border-sky-400/50 space-y-3">
+            <h4 id="diceNameA" class="font-display text-xl text-sky-300">Team A</h4>
+            <div id="diceFaceA" class="w-28 h-28 mx-auto rounded-3xl bg-white text-rose-600 flex items-center justify-center text-6xl font-black shadow-2xl border-4 border-amber-400">🎲</div>
+          </div>
+          <div class="space-y-3">
+            <div id="diceResultBanner" class="text-2xl font-display text-amber-300">HIGHEST ROLL WINS!</div>
+            <button onclick="rollDiceDuel()" class="btn-3d px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-display text-2xl border-2 border-emerald-200">
+              🎲 ROLL BOTH DICE!
+            </button>
+          </div>
+          <div class="bg-slate-950/70 rounded-2xl p-5 border-2 border-rose-400/50 space-y-3">
+            <h4 id="diceNameB" class="font-display text-xl text-rose-300">Team B</h4>
+            <div id="diceFaceB" class="w-28 h-28 mx-auto rounded-3xl bg-white text-emerald-600 flex items-center justify-center text-6xl font-black shadow-2xl border-4 border-amber-400">🎲</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PERSISTENT SIDE LIVE LEADERBOARD -->
+  <aside id="leaderboardSidebar" class="w-full lg:w-[340px] shrink-0 studio-card rounded-3xl p-3.5 sticky top-28">
+    <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-700">
+      <h2 class="font-display text-xl text-amber-300 flex items-center gap-1.5">🏆 Live Leaderboard</h2>
+      <span id="tieCountBadge" class="hidden px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-black text-xs animate-pulse">⚡ TIE!</span>
+    </div>
+    <div id="leaderboardList" class="space-y-2 max-h-[70vh] overflow-y-auto pr-1"></div>
+  </aside>
+</div>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Shuffle Spotlight Overlay Modal -->
+<div id="shuffleModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="studio-card rounded-3xl p-6 sm:p-10 max-w-2xl w-full text-center border-4 border-amber-400 shadow-2xl space-y-5">
+    <p class="text-sm sm:text-base font-extrabold uppercase tracking-widest text-emerald-300" id="shuffleRoundLabel">ROUND 1 • RANDOM SHUFFLER</p>
+    <div id="shuffleSlotBox" class="bg-slate-950/90 rounded-3xl p-6 border-4 border-fuchsia-400 shadow-inner">
+      <div id="shuffleEmoji" class="text-7xl sm:text-8xl mb-2">🎅</div>
+      <div id="shuffleTeamName" class="text-3xl sm:text-5xl font-display text-amber-300">SHUFFLING...</div>
+      <div id="shuffleCaptainName" class="text-xl sm:text-2xl font-bold text-white mt-2">Captain: ...</div>
+    </div>
+    <div id="shuffleCallout" class="hidden text-xl sm:text-2xl font-display text-emerald-300 animate-bounce">
+      🎉 IT'S YOUR TURN! 🎉
+    </div>
+    <button onclick="closeShuffleModal()" id="btnCloseShuffle" class="hidden btn-3d px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display text-2xl border-2 border-emerald-200">
+      LET'S PLAY! 🚀
+    </button>
+  </div>
+</div>
+
+<!-- Teacher Answer Key Modal -->
+<div id="answerKeyModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="studio-card rounded-3xl p-6 max-w-2xl w-full border-2 border-amber-400 space-y-4 max-h-[85vh] overflow-y-auto">
+    <div class="flex items-center justify-between">
+      <h2 class="font-display text-2xl text-amber-300">🔑 Official Kids Duo Teacher Answer Key</h2>
+      <button onclick="document.getElementById('answerKeyModal').classList.add('hidden')" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">✕ Close</button>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="answerKeyContent"></div>
+  </div>
+</div>
+
+<!-- Victory Podium Modal -->
+<div id="podiumModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+  <div class="studio-card rounded-3xl p-6 sm:p-8 max-w-4xl w-full text-center border-4 border-amber-400 space-y-6 my-auto">
+    <div class="flex items-center justify-between">
+      <span class="text-2xl">🎆</span>
+      <h2 class="text-3xl sm:text-5xl font-display bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text text-transparent">🏆 GRAND VICTORY PODIUM 🏆</h2>
+      <button onclick="document.getElementById('podiumModal').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold">✕</button>
+    </div>
+
+    <div id="podiumTieAlert" class="hidden bg-rose-600/30 border-2 border-rose-400 rounded-2xl p-4 space-y-2">
+      <p class="text-xl font-display text-amber-300">⚡ WE HAVE A TIE FOR 1ST PLACE! ⚡</p>
+      <button onclick="document.getElementById('podiumModal').classList.add('hidden'); switchView('tiebreaker');" class="btn-3d px-6 py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-display text-xl">
+        ⚡ SETTLE THE TIE NOW!
+      </button>
+    </div>
+
+    <div id="podiumStage" class="grid grid-cols-3 gap-3 sm:gap-5 items-end pt-6 max-w-2xl mx-auto"></div>
+    <div id="podiumRest" class="flex flex-wrap justify-center gap-2 pt-2"></div>
+  </div>
+</div>
+
+<!-- Custom Confirmation Modal (No alert/confirm!) -->
+<div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="studio-card rounded-3xl p-6 max-w-md w-full text-center border-2 border-rose-400 space-y-4">
+    <h3 class="font-display text-2xl text-amber-300" id="confirmTitle">Reset Match?</h3>
+    <p class="text-slate-200 font-semibold" id="confirmMessage">This will reset all scores, turn history, and completed quizzes.</p>
+    <div class="flex justify-center gap-3 pt-2">
+      <button onclick="closeConfirmModal()" class="btn-3d px-5 py-2.5 rounded-xl bg-slate-700 text-white font-bold">Cancel</button>
+      <button id="confirmOkBtn" class="btn-3d px-5 py-2.5 rounded-xl bg-rose-600 text-white font-extrabold">Yes, Reset!</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. AUDIO ENGINE (100% Web Audio API — Zero External Files!)
+   ============================================================================ */
+let audioCtx = null;
+let sfxEnabled = true;
+let bgmEnabled = false;
+let bgmTimer = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, duration = 0.15, type = 'sine', vol = 0.12, delay = 0) {
+  if (!sfxEnabled) return;
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  } catch (e) {}
+}
+
+function playWinFanfare() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.25, 'triangle', 0.16, i * 0.09));
+}
+function playChime() {
+  playTone(880, 0.14, 'sine', 0.12, 0);
+  playTone(1318.5, 0.22, 'sine', 0.12, 0.08);
+}
+function playBoing() {
+  if (!sfxEnabled) return;
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(260, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.3);
+    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.32);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.32);
+  } catch (e) {}
+}
+function playTick() {
+  playTone(720, 0.04, 'square', 0.06, 0);
+}
+
+function toggleSFX() {
+  sfxEnabled = !sfxEnabled;
+  document.getElementById('btnSFX').textContent = sfxEnabled ? '🔊' : '🔇';
+  if (sfxEnabled) playChime();
+}
+
+// Gentle Holiday Music Box (Jingle Bells melody loop)
+const JINGLE_NOTES = [
+  [659,1],[659,1],[659,2], [659,1],[659,1],[659,2],
+  [659,1],[784,1],[523,1.5],[587,0.5],[659,3],[0,1],
+  [698,1],[698,1],[698,1.5],[698,0.5],[698,1],[659,1],[659,1],[659,1],
+  [659,1],[587,1],[587,1],[659,1],[587,2],[784,2]
+];
+let bgmIdx = 0;
+function toggleBGM() {
+  bgmEnabled = !bgmEnabled;
+  const btn = document.getElementById('btnBGM');
+  btn.textContent = bgmEnabled ? '🎶' : '🎵';
+  btn.classList.toggle('bg-emerald-700', bgmEnabled);
+  if (bgmEnabled) {
+    initAudio();
+    runBGMLoop();
+  } else {
+    clearTimeout(bgmTimer);
+  }
+}
+function runBGMLoop() {
+  if (!bgmEnabled) return;
+  const [freq, beats] = JINGLE_NOTES[bgmIdx % JINGLE_NOTES.length];
+  bgmIdx++;
+  if (freq > 0) {
+    try {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0005, audioCtx.currentTime + beats * 0.28);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + beats * 0.28);
+    } catch (e) {}
+  }
+  bgmTimer = setTimeout(runBGMLoop, beats * 280);
+}
+
+/* ============================================================================
+   2. SNOWFALL & CONFETTI FIREWORKS CANVAS
+   ============================================================================ */
+const snowCanvas = document.getElementById('snowCanvas');
+const snowCtx = snowCanvas.getContext('2d');
+const fxCanvas = document.getElementById('fxCanvas');
+const fxCtx = fxCanvas.getContext('2d');
+let snowflakes = [];
+let particles = [];
+
+function resizeCanvases() {
+  snowCanvas.width = fxCanvas.width = window.innerWidth;
+  snowCanvas.height = fxCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvases);
+resizeCanvases();
+
+for (let i = 0; i < 65; i++) {
+  snowflakes.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 2.8 + 1,
+    s: Math.random() * 0.7 + 0.3,
+    d: Math.random() * Math.PI * 2
+  });
+}
+
+function launchConfetti(count = 90) {
+  const colors = ['#fbbf24', '#ef4444', '#22c55e', '#38bdf8', '#f472b6', '#ffffff'];
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: window.innerWidth * (0.2 + Math.random() * 0.6),
+      y: window.innerHeight * 0.35,
+      vx: (Math.random() - 0.5) * 14,
+      vy: (Math.random() - 0.8) * 14,
+      size: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * 360,
+      vr: (Math.random() - 0.5) * 12,
+      life: 110 + Math.random() * 40
+    });
+  }
+}
+
+function animateVisuals() {
+  // Snow
+  snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+  snowCtx.fillStyle = 'rgba(255,255,255,0.65)';
+  snowCtx.beginPath();
+  for (const f of snowflakes) {
+    f.y += f.s;
+    f.x += Math.sin(f.d += 0.01) * 0.4;
+    if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+    snowCtx.moveTo(f.x, f.y);
+    snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+  }
+  snowCtx.fill();
+
+  // Confetti
+  if (particles.length > 0) {
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.28;
+      p.rot += p.vr;
+      p.life--;
+      fxCtx.save();
+      fxCtx.translate(p.x, p.y);
+      fxCtx.rotate(p.rot * Math.PI / 180);
+      fxCtx.fillStyle = p.color;
+      fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      fxCtx.restore();
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+  } else {
+    fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+  }
+  requestAnimationFrame(animateVisuals);
+}
+
+/* ============================================================================
+   3. STATE & LOCALSTORAGE PERSISTENCE
+   ============================================================================ */
+const MASCOTS = ['🎅','🦌','⛄','🧝','🍪','🐧','🐻‍❄️','🎄','🎁','⭐','🦊','🦉'];
+const TEAM_COLORS = [
+  '#ef4444','#f59e0b','#10b981','#06b6d4','#3b82f6','#8b5cf6',
+  '#ec4899','#14b8a6','#f97316','#84cc16','#6366f1','#e11d48'
+];
+const SAMPLE_NAMES = [
+  ['Snow Ninjas','Haruto'],['Jingle Rockets','Yui'],['Rudolph Stars','Sota'],
+  ['Frosty Pandas','Aoi'],['Santa Squad','Ren'],['Gingerbread Kings','Hina'],
+  ['Polar Dragons','Kaito'],['Elf Wizards','Mio'],['Starlight Bears','Riku'],
+  ['Candy Comets','Sora'],['Winter Wolves','Yuma'],['Holly Heroes','Mei']
+];
+
+const STORAGE_KEY = 'christmas_ispy_studio_v1';
+
+let state = {
+  teams: [],
+  activeTeamId: null,
+  roundNumber: 1,
+  playedInRound: [],
+  completedQuizzes: [],
+  currentView: 'setup'
+};
+
+function createDefaultTeams(count = 9) {
+  const arr = [];
+  for (let i = 0; i < count; i++) {
+    arr.push({
+      id: 't' + (i + 1) + '_' + Math.random().toString(36).slice(2, 6),
+      name: `Team ${i + 1}`,
+      captain: '',
+      mascot: MASCOTS[i % MASCOTS.length],
+      color: TEAM_COLORS[i % TEAM_COLORS.length],
+      score: 0
+    });
+  }
+  return arr;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.teams) && parsed.teams.length >= 2) {
+        state = { ...state, ...parsed };
+        return;
+      }
+    }
+  } catch (e) {}
+  state.teams = createDefaultTeams(9);
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ============================================================================
+   4. TEAM SETUP, LEADERBOARD & FAIR ROUND-ROBIN SHUFFLER
+   ============================================================================ */
+function renderTeamSetup() {
+  document.getElementById('teamCountDisplay').textContent = state.teams.length;
+  const grid = document.getElementById('teamSetupGrid');
+  grid.innerHTML = state.teams.map((t, idx) => `
+    <div class="bg-slate-950/75 rounded-2xl p-3.5 border-2 transition-all" style="border-color:${t.color}">
+      <div class="flex items-center justify-between mb-2">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-black text-white" style="background:${t.color}">TEAM #${idx + 1}</span>
+        <span class="text-2xl">${t.mascot}</span>
+      </div>
+      <div class="space-y-2">
+        <input type="text" value="${escapeHtml(t.name)}" oninput="updateTeamField('${t.id}','name',this.value)" placeholder="Team Name..."
+          class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-1.5 text-sm font-extrabold text-white outline-none">
+        <input type="text" value="${escapeHtml(t.captain)}" oninput="updateTeamField('${t.id}','captain',this.value)" placeholder="👑 Captain Name..."
+          class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-1.5 text-sm font-bold text-amber-200 outline-none">
+        <div class="flex flex-wrap gap-1 pt-1">
+          ${MASCOTS.map(m => `
+            <button onclick="updateTeamField('${t.id}','mascot','${m}'); renderTeamSetup();"
+              class="w-7 h-7 rounded-lg text-base flex items-center justify-center ${t.mascot === m ? 'bg-amber-400 scale-110' : 'bg-slate-800 hover:bg-slate-700'}">${m}</button>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+function updateTeamField(id, field, val) {
+  const t = state.teams.find(x => x.id === id);
+  if (!t) return;
+  t[field] = val;
+  saveState();
+  renderLeaderboard();
+  renderActiveTeamBanner();
+  populateTieBreakerSelects();
+}
+
+function adjustTeamCount(delta) {
+  const next = Math.max(2, Math.min(12, state.teams.length + delta));
+  if (next === state.teams.length) return;
+  if (next > state.teams.length) {
+    const i = state.teams.length;
+    state.teams.push({
+      id: 't' + (i + 1) + '_' + Math.random().toString(36).slice(2, 6),
+      name: `Team ${i + 1}`,
+      captain: '',
+      mascot: MASCOTS[i % MASCOTS.length],
+      color: TEAM_COLORS[i % TEAM_COLORS.length],
+      score: 0
+    });
+  } else {
+    const removed = state.teams.pop();
+    state.playedInRound = state.playedInRound.filter(id => id !== removed.id);
+    if (state.activeTeamId === removed.id) state.activeTeamId = null;
+  }
+  saveState();
+  renderAll();
+}
+
+function fillSampleTeams() {
+  state.teams.forEach((t, i) => {
+    const [n, c] = SAMPLE_NAMES[i % SAMPLE_NAMES.length];
+    t.name = n;
+    t.captain = c;
+  });
+  playChime();
+  saveState();
+  renderAll();
+}
+
+function clearTeamNames() {
+  state.teams.forEach((t, i) => {
+    t.name = `Team ${i + 1}`;
+    t.captain = '';
+  });
+  saveState();
+  renderAll();
+}
+
+function confirmResetMatch() {
+  document.getElementById('confirmModal').classList.remove('hidden');
+  document.getElementById('confirmOkBtn').onclick = () => {
+    state.teams.forEach(t => t.score = 0);
+    state.activeTeamId = null;
+    state.roundNumber = 1;
+    state.playedInRound = [];
+    state.completedQuizzes = [];
+    saveState();
+    closeConfirmModal();
+    renderAll();
+    playChime();
+  };
+}
+function closeConfirmModal() {
+  document.getElementById('confirmModal').classList.add('hidden');
+}
+
+function getTiedGroups() {
+  const scoreMap = {};
+  state.teams.forEach(t => {
+    if (t.score > 0) {
+      if (!scoreMap[t.score]) scoreMap[t.score] = [];
+      scoreMap[t.score].push(t);
+    }
+  });
+  return Object.entries(scoreMap)
+    .filter(([, arr]) => arr.length >= 2)
+    .sort((a, b) => Number(b[0]) - Number(a[0]));
+}
+
+function renderLeaderboard() {
+  const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+  const ties = getTiedGroups();
+  const tiedScores = new Set(ties.map(([sc]) => Number(sc)));
+  document.getElementById('tieCountBadge').classList.toggle('hidden', ties.length === 0);
+
+  const list = document.getElementById('leaderboardList');
+  list.innerHTML = sorted.map((t, i) => {
+    const isActive = t.id === state.activeTeamId;
+    const isTied = tiedScores.has(t.score);
+    const rankIcon = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+    return `
+      <div onclick="setActiveTeam('${t.id}')" class="cursor-pointer rounded-2xl p-2.5 border-2 transition-all ${isActive ? 'bg-amber-400/20 border-amber-300 scale-[1.01]' : 'bg-slate-950/75 border-slate-800 hover:border-slate-600'}">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-lg font-black w-7 text-center shrink-0">${rankIcon}</span>
+            <span class="text-2xl shrink-0">${t.mascot}</span>
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm text-white truncate flex items-center gap-1.5">
+                <span>${escapeHtml(t.name)}</span>
+                ${isTied ? '<span class="px-1.5 py-0.2 rounded bg-rose-600 text-[10px] font-black text-white animate-pulse">⚡ TIE!</span>' : ''}
+              </div>
+              <div class="text-[11px] font-bold text-amber-200/80 truncate">👑 ${escapeHtml(t.captain || 'No Captain')}</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-xl font-display text-amber-300 leading-none">${t.score}</div>
+            <div class="text-[10px] font-bold text-slate-400">PTS</div>
+          </div>
+        </div>
+        <div class="flex gap-1 mt-2" onclick="event.stopPropagation()">
+          <button onclick="addScore('${t.id}', 20)" class="flex-1 py-1 rounded-lg bg-sky-600/80 hover:bg-sky-500 text-[11px] font-extrabold text-white">+20 Eng</button>
+          <button onclick="addScore('${t.id}', 50)" class="flex-1 py-1 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-[11px] font-extrabold text-white">+50</button>
+          <button onclick="addScore('${t.id}', -50)" class="flex-1 py-1 rounded-lg bg-rose-700/80 hover:bg-rose-600 text-[11px] font-extrabold text-white">-50</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  renderTieDetector();
+}
+
+function addScore(teamId, pts) {
+  const t = state.teams.find(x => x.id === teamId);
+  if (!t) return;
+  t.score = Math.max(0, t.score + pts);
+  if (pts > 0) playChime(); else playBoing();
+  saveState();
+  renderLeaderboard();
+}
+
+function awardEnglishBonus() {
+  if (!state.activeTeamId) return;
+  addScore(state.activeTeamId, 20);
+  launchConfetti(35);
+}
+
+function setActiveTeam(teamId) {
+  state.activeTeamId = teamId;
+  saveState();
+  renderActiveTeamBanner();
+  renderLeaderboard();
+}
+
+function renderActiveTeamBanner() {
+  const banner = document.getElementById('activeTeamBanner');
+  const active = state.teams.find(t => t.id === state.activeTeamId);
+  if (active) {
+    banner.innerHTML = `
+      <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-xs">ROUND ${state.roundNumber}</span>
+      <span class="text-xl">${active.mascot}</span>
+      <span class="font-display text-base sm:text-lg text-amber-300">${escapeHtml(active.name)}</span>
+      <span class="text-xs sm:text-sm font-bold text-emerald-300">(👑 ${escapeHtml(active.captain || 'Captain')})</span>
+    `;
+  } else {
+    banner.innerHTML = `
+      <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 font-extrabold border border-amber-400/40">ACTIVE TURN</span>
+      <span class="font-bold text-slate-300">Click "🎲 SHUFFLE NEXT TEAM!" to pick a team!</span>
+    `;
+  }
+
+  // Round Progress Strip
+  const strip = document.getElementById('roundProgressStrip');
+  strip.innerHTML = `<span class="text-[11px] font-bold text-slate-400 mr-1">R${state.roundNumber}:</span>` +
+    state.teams.map(t => {
+      const done = state.playedInRound.includes(t.id);
+      const isCur = t.id === state.activeTeamId;
+      return `<button onclick="setActiveTeam('${t.id}')" title="${escapeHtml(t.name)}"
+        class="w-7 h-7 rounded-full text-sm flex items-center justify-center border transition-all ${isCur ? 'bg-amber-400 border-white scale-110' : done ? 'bg-emerald-600/40 border-emerald-400 opacity-60' : 'bg-slate-800 border-slate-600'}">
+        ${t.mascot}
+      </button>`;
+    }).join('');
+}
+
+function triggerTeamShuffle() {
+  let remaining = state.teams.filter(t => !state.playedInRound.includes(t.id));
+  if (remaining.length === 0) {
+    state.roundNumber++;
+    state.playedInRound = [];
+    remaining = [...state.teams];
+  }
+  const chosen = remaining[Math.floor(Math.random() * remaining.length)];
+
+  const modal = document.getElementById('shuffleModal');
+  const emojiEl = document.getElementById('shuffleEmoji');
+  const nameEl = document.getElementById('shuffleTeamName');
+  const capEl = document.getElementById('shuffleCaptainName');
+  const callout = document.getElementById('shuffleCallout');
+  const closeBtn = document.getElementById('btnCloseShuffle');
+  document.getElementById('shuffleRoundLabel').textContent = `ROUND ${state.roundNumber} • RANDOM TEAM SHUFFLER`;
+
+  modal.classList.remove('hidden');
+  callout.classList.add('hidden');
+  closeBtn.classList.add('hidden');
+
+  let ticks = 0;
+  const maxTicks = 18;
+  const interval = setInterval(() => {
+    const rnd = state.teams[Math.floor(Math.random() * state.teams.length)];
+    emojiEl.textContent = rnd.mascot;
+    nameEl.textContent = rnd.name;
+    capEl.textContent = `Captain: ${rnd.captain || 'Team Captain'}`;
+    playTick();
+    ticks++;
+    if (ticks >= maxTicks) {
+      clearInterval(interval);
+      emojiEl.textContent = chosen.mascot;
+      nameEl.textContent = `TEAM ${chosen.name.toUpperCase()}`;
+      capEl.textContent = `👑 CAPTAIN ${chosen.captain ? chosen.captain.toUpperCase() : 'YOUR TEAM'}, IT'S YOUR TURN!`;
+      callout.classList.remove('hidden');
+      closeBtn.classList.remove('hidden');
+      state.activeTeamId = chosen.id;
+      state.playedInRound.push(chosen.id);
+      saveState();
+      renderActiveTeamBanner();
+      renderLeaderboard();
+      playWinFanfare();
+      launchConfetti(60);
+    }
+  }, 85);
+}
+
+function closeShuffleModal() {
+  document.getElementById('shuffleModal').classList.add('hidden');
+}
+
+function toggleLeaderboard() {
+  document.getElementById('leaderboardSidebar').classList.toggle('hidden');
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+function switchView(view) {
+  state.currentView = view;
+  ['setup', 'ispy', 'quiz', 'tiebreaker'].forEach(v => {
+    document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+  });
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const active = btn.dataset.view === view;
+    btn.classList.toggle('ring-4', active);
+    btn.classList.toggle('ring-amber-300', active);
+  });
+  if (view === 'ispy') renderISpyBoard();
+  if (view === 'quiz') renderCurrentQuiz();
+  if (view === 'tiebreaker') { populateTieBreakerSelects(); drawLuckyWheel(); }
+}
+
+/* ============================================================================
+   5. MODE 1: CHRISTMAS I SPY ARENA (EXACT KIDS DUO COUNTS)
+   ============================================================================ */
+const ISPY_ITEMS = [
+  { id: 'gingerbread', name: 'Gingerbread Man', plural: 'Gingerbread Men', green: 6, red: 7 },
+  { id: 'candycane',   name: 'Candy Cane',      plural: 'Candy Canes',     green: 7, red: 8 },
+  { id: 'present',     name: 'Present',         plural: 'Presents',        green: 4, red: 5 },
+  { id: 'stocking',    name: 'Stocking',        plural: 'Stockings',       green: 4, red: 9 },
+  { id: 'holly',       name: 'Holly',           plural: 'Hollies',         green: 18, red: 7 },
+  { id: 'ornament',    name: 'Ornament',        plural: 'Ornaments',       green: 7, red: 6 },
+  { id: 'wreath',      name: 'Wreath',          plural: 'Wreaths',         green: 4, red: 4 },
+  { id: 'snowglobe',   name: 'Snow Globe',      plural: 'Snow Globes',     green: 5, red: 3 },
+  { id: 'sleigh',      name: 'Sleigh',          plural: 'Sleighs',         green: 7, red: 8 },
+  { id: 'bells',       name: 'Bells',           plural: 'Bells',           green: 7, red: 6 },
+  { id: 'candle',      name: 'Candle',          plural: 'Candles',         green: 13, red: 14 },
+  { id: 'tree',        name: 'Christmas Tree',  plural: 'Christmas Trees', green: 5, red: 6 }
+];
+
+// Clean custom vector SVG symbols for the 12 worksheet items
+function getISpyDefs(colorMain, colorDark, colorLight) {
+  return `
+    <defs>
+      <symbol id="ico-gingerbread" viewBox="0 0 40 40">
+        <circle cx="20" cy="10" r="6" fill="${colorMain}"/>
+        <rect x="13" y="16" width="14" height="12" rx="4" fill="${colorMain}"/>
+        <rect x="5" y="17" width="30" height="5" rx="2.5" fill="${colorMain}"/>
+        <rect x="13" y="26" width="5" height="11" rx="2.5" fill="${colorMain}"/>
+        <rect x="22" y="26" width="5" height="11" rx="2.5" fill="${colorMain}"/>
+        <circle cx="18" cy="9" r="1.2" fill="#fff"/><circle cx="22" cy="9" r="1.2" fill="#fff"/>
+        <circle cx="20" cy="20" r="1.3" fill="#fff"/><circle cx="20" cy="24" r="1.3" fill="#fff"/>
+      </symbol>
+      <symbol id="ico-candycane" viewBox="0 0 40 40">
+        <path d="M24 35 V14 C24 7 13 7 13 14" fill="none" stroke="${colorMain}" stroke-width="6" stroke-linecap="round"/>
+        <path d="M24 35 V14 C24 7 13 7 13 14" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-present" viewBox="0 0 40 40">
+        <rect x="7" y="13" width="26" height="22" rx="3" fill="${colorMain}"/>
+        <rect x="17.5" y="13" width="5" height="22" fill="#fff"/>
+        <rect x="7" y="21" width="26" height="4" fill="#fff"/>
+        <path d="M20 13 C14 5 9 9 14 13 M20 13 C26 5 31 9 26 13" fill="none" stroke="${colorDark}" stroke-width="3"/>
+      </symbol>
+      <symbol id="ico-stocking" viewBox="0 0 40 40">
+        <path d="M15 8 H27 V24 C27 31 19 35 12 34 C8 33 7 28 11 25 L15 22 Z" fill="${colorMain}"/>
+        <rect x="13" y="5" width="16" height="6" rx="2" fill="${colorLight}" stroke="${colorDark}" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="ico-holly" viewBox="0 0 40 40">
+        <path d="M20 22 C12 14 5 18 7 25 C12 26 16 25 20 22 Z" fill="${colorMain}"/>
+        <path d="M20 22 C28 14 35 18 33 25 C28 26 24 25 20 22 Z" fill="${colorMain}"/>
+        <path d="M20 22 C15 11 19 5 24 9 C24 14 23 18 20 22 Z" fill="${colorDark}"/>
+        <circle cx="18" cy="23" r="3" fill="#fff" stroke="${colorDark}" stroke-width="1.5"/>
+        <circle cx="23" cy="23" r="3" fill="#fff" stroke="${colorDark}" stroke-width="1.5"/>
+        <circle cx="20.5" cy="19" r="3" fill="#fff" stroke="${colorDark}" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="ico-ornament" viewBox="0 0 40 40">
+        <rect x="16" y="5" width="8" height="5" rx="1.5" fill="${colorDark}"/>
+        <circle cx="20" cy="22" r="13" fill="${colorMain}"/>
+        <path d="M9 20 Q20 26 31 20" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="15" cy="16" r="2" fill="#fff" opacity="0.7"/>
+      </symbol>
+      <symbol id="ico-wreath" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="12" fill="none" stroke="${colorMain}" stroke-width="7"/>
+        <circle cx="20" cy="20" r="12" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 6"/>
+        <path d="M15 30 L20 26 L25 30 L22 36 L20 32 L18 36 Z" fill="${colorDark}"/>
+      </symbol>
+      <symbol id="ico-snowglobe" viewBox="0 0 40 40">
+        <circle cx="20" cy="18" r="12" fill="${colorLight}" stroke="${colorMain}" stroke-width="2.5"/>
+        <polygon points="20,10 14,22 26,22" fill="${colorMain}"/>
+        <path d="M10 29 H30 L32 35 H8 Z" fill="${colorDark}"/>
+      </symbol>
+      <symbol id="ico-sleigh" viewBox="0 0 40 40">
+        <path d="M7 22 H27 C31 22 33 17 31 13 H25 L22 18 H12 L9 14 H6 Z" fill="${colorMain}"/>
+        <path d="M5 30 H31 C35 30 37 26 35 23" fill="none" stroke="${colorDark}" stroke-width="3" stroke-linecap="round"/>
+        <line x1="12" y1="22" x2="12" y2="30" stroke="${colorDark}" stroke-width="2.5"/>
+        <line x1="25" y1="22" x2="25" y2="30" stroke="${colorDark}" stroke-width="2.5"/>
+      </symbol>
+      <symbol id="ico-bells" viewBox="0 0 40 40">
+        <path d="M18 11 C12 13 9 20 8 27 L20 29 C21 22 21 15 18 11 Z" fill="${colorMain}"/>
+        <path d="M22 11 C28 13 31 20 32 27 L20 29 C19 22 19 15 22 11 Z" fill="${colorDark}"/>
+        <circle cx="20" cy="10" r="3.5" fill="${colorLight}" stroke="${colorDark}" stroke-width="1.5"/>
+        <circle cx="14" cy="30" r="2.5" fill="${colorDark}"/><circle cx="26" cy="30" r="2.5" fill="${colorMain}"/>
+      </symbol>
+      <symbol id="ico-candle" viewBox="0 0 40 40">
+        <path d="M20 4 C24 10 24 14 20 15 C16 14 16 10 20 4 Z" fill="${colorDark}"/>
+        <rect x="14" y="16" width="12" height="20" rx="2" fill="${colorMain}"/>
+        <path d="M14 20 Q20 24 26 20" fill="none" stroke="#fff" stroke-width="2"/>
+      </symbol>
+      <symbol id="ico-tree" viewBox="0 0 40 40">
+        <polygon points="20,5 10,17 30,17" fill="${colorMain}"/>
+        <polygon points="20,13 8,25 32,25" fill="${colorMain}"/>
+        <polygon points="20,20 6,32 34,32" fill="${colorDark}"/>
+        <rect x="17" y="32" width="6" height="5" fill="${colorDark}"/>
+      </symbol>
+    </defs>
+  `;
+}
+
+// Deterministic seeded shuffle so the board layout is always neat and reproducible
+function seededShuffle(arr, seed) {
+  const a = [...arr];
+  let s = seed;
+  for (let i = a.length - 1; i > 0; i--) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = Math.floor((s / 233280) * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Generate exact non-overlapping coordinates for Green Tree (87 items) & Red Stocking (83 items)
+function generateTreeSlots() {
+  // Rows summing to 87:
+  const rows = [
+    { y: 78,  n: 1, w: 0 },
+    { y: 120, n: 2, w: 58 },
+    { y: 162, n: 3, w: 112 },
+    { y: 204, n: 4, w: 164 },
+    { y: 246, n: 5, w: 215 },
+    { y: 288, n: 6, w: 266 },
+    { y: 330, n: 7, w: 316 },
+    { y: 372, n: 8, w: 365 },
+    { y: 414, n: 9, w: 410 },
+    { y: 456, n: 10, w: 455 },
+    { y: 498, n: 11, w: 496 },
+    { y: 540, n: 12, w: 528 },
+    { y: 584, n: 5, w: 170 },
+    { y: 626, n: 4, w: 135 }
+  ]; // 1+2+3+4+5+6+7+8+9+10+11+12+5+4 = 87!
+  const slots = [];
+  rows.forEach(r => {
+    for (let i = 0; i < r.n; i++) {
+      const x = r.n === 1 ? 300 : (300 - r.w / 2) + (r.w / (r.n - 1)) * i;
+      slots.push({ x, y: r.y, size: 38 });
+    }
+  });
+  return slots;
+}
+
+function generateStockingSlots() {
+  // Rows forming a tilted Christmas Stocking silhouette, summing to 83:
+  const rows = [
+    { y: 72,  cx: 350, n: 5, w: 190 },
+    { y: 116, cx: 350, n: 5, w: 190 },
+    { y: 160, cx: 348, n: 5, w: 190 },
+    { y: 204, cx: 344, n: 5, w: 190 },
+    { y: 248, cx: 340, n: 5, w: 190 },
+    { y: 292, cx: 336, n: 5, w: 190 },
+    { y: 336, cx: 332, n: 5, w: 190 },
+    { y: 380, cx: 325, n: 6, w: 230 },
+    { y: 424, cx: 310, n: 7, w: 270 },
+    { y: 468, cx: 285, n: 8, w: 320 },
+    { y: 512, cx: 268, n: 9, w: 365 },
+    { y: 556, cx: 262, n: 8, w: 335 },
+    { y: 600, cx: 255, n: 6, w: 255 },
+    { y: 640, cx: 245, n: 4, w: 165 }
+  ]; // 5*7 + 6+7+8+9+8+6+4 = 35 + 48 = 83!
+  const slots = [];
+  rows.forEach(r => {
+    for (let i = 0; i < r.n; i++) {
+      const x = (r.cx - r.w / 2) + (r.w / (r.n - 1)) * i;
+      slots.push({ x, y: r.y, size: 38 });
+    }
+  });
+  return slots;
+}
+
+let ispyState = {
+  template: 'green',
+  subMode: 'worksheet',
+  selectedItemId: 'gingerbread',
+  zoom: 1,
+  revealed: false,
+  huntFoundIndices: new Set()
+};
+
+function setISpyTemplate(tpl) {
+  ispyState.template = tpl;
+  ispyState.revealed = false;
+  ispyState.huntFoundIndices.clear();
+  document.getElementById('btnTplGreen').className = tpl === 'green'
+    ? 'btn-3d px-4 py-2.5 rounded-2xl font-extrabold text-sm bg-emerald-600 text-white border-2 border-emerald-300'
+    : 'btn-3d px-4 py-2.5 rounded-2xl font-extrabold text-sm bg-slate-800 text-slate-200 border-2 border-slate-600';
+  document.getElementById('btnTplRed').className = tpl === 'red'
+    ? 'btn-3d px-4 py-2.5 rounded-2xl font-extrabold text-sm bg-rose-600 text-white border-2 border-rose-300'
+    : 'btn-3d px-4 py-2.5 rounded-2xl font-extrabold text-sm bg-slate-800 text-slate-200 border-2 border-slate-600';
+  document.getElementById('boardTitleBadge').textContent = tpl === 'green'
+    ? '🎄 GREEN CHRISTMAS TREE TEMPLATE'
+    : '🧦 RED CHRISTMAS STOCKING TEMPLATE';
+  document.getElementById('ispyFeedback').classList.add('hidden');
+  document.getElementById('liveCountBadge').classList.add('hidden');
+  renderISpyBoard();
+  updateISpyUI();
+}
+
+function setISpySubMode(mode) {
+  ispyState.subMode = mode;
+  ispyState.revealed = false;
+  ispyState.huntFoundIndices.clear();
+  document.getElementById('btnSubWorksheet').className = mode === 'worksheet'
+    ? 'py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 text-slate-950'
+    : 'py-2 rounded-xl font-extrabold text-xs sm:text-sm text-slate-300 hover:text-white';
+  document.getElementById('btnSubHunt').className = mode === 'hunt'
+    ? 'py-2 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 text-slate-950'
+    : 'py-2 rounded-xl font-extrabold text-xs sm:text-sm text-slate-300 hover:text-white';
+  document.getElementById('worksheetControls').classList.toggle('hidden', mode !== 'worksheet');
+  document.getElementById('huntControls').classList.toggle('hidden', mode !== 'hunt');
+  renderISpyBoard();
+  updateISpyUI();
+}
+
+function selectISpyItem(id) {
+  ispyState.selectedItemId = id;
+  ispyState.revealed = false;
+  ispyState.huntFoundIndices.clear();
+  document.getElementById('ispyFeedback').classList.add('hidden');
+  document.getElementById('liveCountBadge').classList.add('hidden');
+  playTick();
+  renderISpyItemPicker();
+  renderISpyBoard();
+  updateISpyUI();
+}
+
+function pickRandomISpyItem() {
+  const rnd = ISPY_ITEMS[Math.floor(Math.random() * ISPY_ITEMS.length)];
+  selectISpyItem(rnd.id);
+  playChime();
+}
+
+function renderISpyItemPicker() {
+  const color = ispyState.template === 'green' ? '#15803d' : '#be123c';
+  const grid = document.getElementById('ispyItemGrid');
+  grid.innerHTML = ISPY_ITEMS.map(item => {
+    const active = item.id === ispyState.selectedItemId;
+    return `
+      <button onclick="selectISpyItem('${item.id}')"
+        class="p-2 rounded-2xl border-2 flex flex-col items-center gap-1 transition-all ${active ? 'bg-amber-400/25 border-amber-300 scale-105' : 'bg-slate-900/80 border-slate-700 hover:border-slate-500'}">
+        <svg viewBox="0 0 40 40" class="w-8 h-8"><use href="#ico-${item.id}"/></svg>
+        <span class="text-[11px] font-extrabold leading-tight text-center ${active ? 'text-amber-300' : 'text-slate-200'}">${item.name}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function updateISpyUI() {
+  const item = ISPY_ITEMS.find(i => i.id === ispyState.selectedItemId);
+  const trueCount = ispyState.template === 'green' ? item.green : item.red;
+  document.getElementById('frameItemName').textContent = item.plural;
+  document.getElementById('frameCountBlank').textContent = ispyState.revealed ? trueCount : '___';
+  document.getElementById('huntTargetLabel').textContent = item.plural;
+  document.getElementById('huntFoundCount').textContent = ispyState.huntFoundIndices.size;
+  document.getElementById('huntTotalCount').textContent = trueCount;
+  document.getElementById('huntProgressBar').style.width = `${(ispyState.huntFoundIndices.size / trueCount) * 100}%`;
+}
+
+function speakLanguageFrame() {
+  const item = ISPY_ITEMS.find(i => i.id === ispyState.selectedItemId);
+  const guess = document.getElementById('ispyGuessInput').value;
+  const text = ispyState.revealed
+    ? `I can see ${ispyState.template === 'green' ? item.green : item.red} ${item.plural}!`
+    : `I can see ${guess} ${item.plural}!`;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+function adjustGuess(d) {
+  const inp = document.getElementById('ispyGuessInput');
+  inp.value = Math.max(0, Math.min(30, (parseInt(inp.value) || 0) + d));
+  playTick();
+}
+
+function renderISpyBoard() {
+  const svg = document.getElementById('ispySvgBoard');
+  const isGreen = ispyState.template === 'green';
+  const colorMain = isGreen ? '#15803d' : '#dc2626';
+  const colorDark = isGreen ? '#14532d' : '#991b1b';
+  const colorLight = isGreen ? '#bbf7d0' : '#fecdd3';
+
+  // Build exact flat array of item IDs
+  const itemPool = [];
+  ISPY_ITEMS.forEach(item => {
+    const cnt = isGreen ? item.green : item.red;
+    for (let i = 0; i < cnt; i++) itemPool.push(item.id);
+  });
+  const shuffled = seededShuffle(itemPool, isGreen ? 202612 : 202625);
+  const slots = isGreen ? generateTreeSlots() : generateStockingSlots();
+
+  // Silhouette backdrop
+  const silhouette = isGreen
+    ? `<polygon points="300,32 50,565 550,565" fill="#dcfce7" stroke="#16a34a" stroke-width="5" stroke-linejoin="round" opacity="0.55"/>
+       <rect x="210" y="565" width="180" height="88" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="5" opacity="0.55"/>
+       <text x="300" y="50" text-anchor="middle" font-size="38">⭐</text>`
+    : `<path d="M235,45 H465 V385 C465,500 420,665 245,665 C120,665 65,580 85,485 C105,400 185,370 235,345 Z"
+        fill="#ffe4e6" stroke="#e11d48" stroke-width="5" stroke-linejoin="round" opacity="0.55"/>`;
+
+  let itemsSvg = '';
+  slots.forEach((slot, idx) => {
+    const id = shuffled[idx];
+    const isTarget = id === ispyState.selectedItemId;
+    const isHunted = ispyState.huntFoundIndices.has(idx);
+    const half = slot.size / 2;
+    const showRing = (ispyState.revealed && isTarget) || isHunted;
+    itemsSvg += `
+      <g class="ispy-item" data-idx="${idx}" data-item="${id}" onclick="handleISpyIconClick(${idx}, '${id}')">
+        <use href="#ico-${id}" x="${slot.x - half}" y="${slot.y - half}" width="${slot.size}" height="${slot.size}"
+          opacity="${ispyState.revealed && !isTarget ? '0.22' : '1'}"/>
+        ${showRing ? `<circle cx="${slot.x}" cy="${slot.y}" r="22" fill="none" stroke="#f59e0b" stroke-width="4" class="ispy-ring"/>` : ''}
+      </g>
+    `;
+  });
+
+  svg.innerHTML = getISpyDefs(colorMain, colorDark, colorLight) + silhouette + itemsSvg;
+  renderISpyItemPicker();
+}
+
+function handleISpyIconClick(idx, itemId) {
+  if (ispyState.subMode !== 'hunt') return;
+  if (itemId === ispyState.selectedItemId) {
+    if (!ispyState.huntFoundIndices.has(idx)) {
+      ispyState.huntFoundIndices.add(idx);
+      playChime();
+      renderISpyBoard();
+      updateISpyUI();
+      const item = ISPY_ITEMS.find(i => i.id === itemId);
+      const total = ispyState.template === 'green' ? item.green : item.red;
+      if (ispyState.huntFoundIndices.size === total) {
+        playWinFanfare();
+        launchConfetti(90);
+        if (state.activeTeamId) addScore(state.activeTeamId, 100);
+      }
+    }
+  } else {
+    playBoing();
+  }
+}
+
+function resetHuntCurrent() {
+  ispyState.huntFoundIndices.clear();
+  renderISpyBoard();
+  updateISpyUI();
+}
+
+function checkISpyGuess() {
+  const item = ISPY_ITEMS.find(i => i.id === ispyState.selectedItemId);
+  const trueCount = ispyState.template === 'green' ? item.green : item.red;
+  const guess = parseInt(document.getElementById('ispyGuessInput').value) || 0;
+
+  ispyState.revealed = true;
+  renderISpyBoard();
+  updateISpyUI();
+
+  // Animated live count up
+  const badge = document.getElementById('liveCountBadge');
+  badge.classList.remove('hidden');
+  let cur = 0;
+  const countInt = setInterval(() => {
+    cur++;
+    badge.textContent = `FOUND: ${cur} ${item.plural.toUpperCase()}!`;
+    playTick();
+    if (cur >= trueCount) {
+      clearInterval(countInt);
+      const fb = document.getElementById('ispyFeedback');
+      fb.classList.remove('hidden');
+      const diff = Math.abs(guess - trueCount);
+      if (diff === 0) {
+        fb.className = 'rounded-2xl p-3 text-center font-extrabold bg-emerald-500/25 border-2 border-emerald-400 text-emerald-200';
+        fb.innerHTML = `🎉 EXACT MATCH! There are ${trueCount} ${item.plural}! (+100 PTS)`;
+        if (state.activeTeamId) addScore(state.activeTeamId, 100);
+        playWinFanfare();
+        launchConfetti(90);
+      } else if (diff === 1) {
+        fb.className = 'rounded-2xl p-3 text-center font-extrabold bg-amber-500/25 border-2 border-amber-400 text-amber-200';
+        fb.innerHTML = `👏 SO CLOSE! The exact number is ${trueCount}! (+50 PTS)`;
+        if (state.activeTeamId) addScore(state.activeTeamId, 50);
+        playChime();
+      } else {
+        fb.className = 'rounded-2xl p-3 text-center font-extrabold bg-rose-500/25 border-2 border-rose-400 text-rose-200';
+        fb.innerHTML = `😊 Nice try! There are ${trueCount} ${item.plural}!`;
+        playBoing();
+      }
+    }
+  }, 90);
+}
+
+function zoomBoard(delta) {
+  ispyState.zoom = Math.max(0.7, Math.min(2.0, ispyState.zoom + delta));
+  document.getElementById('svgZoomWrapper').style.transform = `scale(${ispyState.zoom})`;
+}
+function resetBoardZoom() {
+  ispyState.zoom = 1;
+  document.getElementById('svgZoomWrapper').style.transform = 'scale(1)';
+}
+
+function openAnswerKeyModal() {
+  const modal = document.getElementById('answerKeyModal');
+  const content = document.getElementById('answerKeyContent');
+  content.innerHTML = `
+    <div class="bg-emerald-950/60 rounded-2xl p-4 border border-emerald-400/50">
+      <h3 class="font-display text-xl text-emerald-300 mb-2">🎄 Green Tree Counts</h3>
+      <ul class="space-y-1 text-sm font-bold">
+        ${ISPY_ITEMS.map(i => `<li class="flex justify-between border-b border-emerald-800/60 pb-1"><span>${i.name}</span><span class="text-amber-300 font-black">${i.green}</span></li>`).join('')}
+      </ul>
+    </div>
+    <div class="bg-rose-950/60 rounded-2xl p-4 border border-rose-400/50">
+      <h3 class="font-display text-xl text-rose-300 mb-2">🧦 Red Stocking Counts</h3>
+      <ul class="space-y-1 text-sm font-bold">
+        ${ISPY_ITEMS.map(i => `<li class="flex justify-between border-b border-rose-800/60 pb-1"><span>${i.name}</span><span class="text-amber-300 font-black">${i.red}</span></li>`).join('')}
+      </ul>
+    </div>
+  `;
+  modal.classList.remove('hidden');
+}
+
+/* ============================================================================
+   6. MODE 2: 30 ILLUSTRATED WORLD & FUNNY CHRISTMAS PICTURE QUIZZES
+   ============================================================================ */
+const QUIZ_DATA = [
+  // --- 20 WORLD CHRISTMAS ---
+  { id:1, cat:'world', flag:'🇯🇵', country:'Japan', hint:'I can see fried chicken and cake!',
+    q:'In Japan, what famous crispy food do many families eat on Christmas Eve?',
+    opts:['KFC Fried Chicken','Sushi Pizza','Green Curry','Tacos'], ans:0,
+    fact:'Millions of families in Japan order KFC fried chicken and strawberry shortcake for Christmas!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e293b"/><circle cx="330" cy="55" r="28" fill="#fef08a" opacity="0.25"/><rect x="40" y="210" width="320" height="70" rx="12" fill="#7c2d12"/><g class="anim-float"><polygon points="105,120 185,120 175,220 115,220" fill="#dc2626"/><rect x="110" y="145" width="70" height="35" fill="#fff"/><text x="145" y="170" text-anchor="middle" font-size="22" font-weight="900" fill="#dc2626">KFC</text><circle cx="130" cy="112" r="16" fill="#d97706"/><circle cx="158" cy="108" r="18" fill="#b45309"/><circle cx="145" cy="122" r="15" fill="#f59e0b"/></g><g class="anim-wiggle"><rect x="230" y="160" width="90" height="55" rx="8" fill="#fff"/><rect x="230" y="182" width="90" height="12" fill="#fda4af"/><circle cx="250" cy="154" r="10" fill="#ef4444"/><circle cx="275" cy="150" r="11" fill="#ef4444"/><circle cx="300" cy="154" r="10" fill="#ef4444"/></g><text x="200" y="55" text-anchor="middle" font-size="28">🇯🇵 🎄 ✨</text></svg>` },
+
+  { id:2, cat:'world', flag:'🇦🇺', country:'Australia', hint:'I can see Santa surfing on a wave!',
+    q:'In Australia, Christmas is in SUMMER! What is Santa doing in this picture?',
+    opts:['Ice skating','Surfing at the beach!','Building an igloo','Skiing in snow'], ans:1,
+    fact:'Because Australia is in the Southern Hemisphere, December is hot and sunny—perfect for beach BBQs and surfing!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#38bdf8"/><circle cx="330" cy="60" r="35" fill="#fde047" class="anim-glow"/><path d="M0 190 Q100 150 200 190 T400 190 V300 H0 Z" fill="#0284c7"/><path d="M0 245 Q200 225 400 250 V300 H0 Z" fill="#fde68a"/><g class="anim-float"><ellipse cx="200" cy="195" rx="70" ry="14" fill="#facc15" stroke="#ea580c" stroke-width="4"/><circle cx="200" cy="125" r="22" fill="#fed7aa"/><path d="M178 120 Q200 85 222 120 Z" fill="#dc2626"/><circle cx="200" cy="95" r="7" fill="#fff"/><path d="M180 132 Q200 158 220 132 Z" fill="#fff"/><rect x="184" y="148" width="32" height="32" rx="8" fill="#dc2626"/><rect x="188" y="118" width="24" height="7" rx="3" fill="#0f172a"/></g></svg>` },
+
+  { id:3, cat:'world', flag:'🇬🇧', country:'United Kingdom', hint:'I can see a colorful paper crown!',
+    q:'In the UK, people pull "Christmas Crackers" with a POP! What usually comes out inside?',
+    opts:['A paper crown & joke','A live frog','A snowball','A toothbrush'], ans:0,
+    fact:'British Christmas Crackers make a loud SNAP when pulled and hold a paper crown, a tiny toy, and a silly joke!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e1b4b"/><g class="anim-wiggle"><polygon points="60,130 110,160 60,190" fill="#ef4444"/><rect x="110" y="140" width="180" height="40" rx="8" fill="#ef4444" stroke="#fbbf24" stroke-width="4"/><polygon points="340,130 290,160 340,190" fill="#ef4444"/><line x1="150" y1="140" x2="150" y2="180" stroke="#fbbf24" stroke-width="5"/><line x1="250" y1="140" x2="250" y2="180" stroke="#fbbf24" stroke-width="5"/></g><g class="anim-float"><polygon points="160,110 175,65 200,95 225,65 240,110" fill="#fbbf24" stroke="#fff" stroke-width="3"/><text x="200" y="48" text-anchor="middle" font-size="26" fill="#fde047" font-weight="900">💥 POP! 💥</text></g></svg>` },
+
+  { id:4, cat:'world', flag:'🇩🇪', country:'Germany', hint:'I can see a green pickle on the tree!',
+    q:'In a fun German-style Christmas game, what funny green vegetable is hidden inside the tree?',
+    opts:['A Green Pickle!','A Giant Carrot','A Broccoli','A Potato'], ans:0,
+    fact:'Whoever spots the hidden glass Pickle ornament first on Christmas morning gets an extra gift or good luck!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#0f172a"/><polygon points="200,25 80,260 320,260" fill="#15803d"/><circle cx="150" cy="140" r="10" fill="#ef4444"/><circle cx="245" cy="195" r="10" fill="#fbbf24"/><circle cx="170" cy="220" r="10" fill="#38bdf8"/><g class="anim-wiggle"><ellipse cx="215" cy="155" rx="14" ry="30" fill="#4ade80" stroke="#166534" stroke-width="3"/><circle cx="210" cy="145" r="2.5" fill="#166534"/><circle cx="220" cy="160" r="2.5" fill="#166534"/><circle cx="212" cy="170" r="2.5" fill="#166534"/></g><text x="200" y="290" text-anchor="middle" font-size="20" fill="#86efac" font-weight="800">🔎 Find the Pickle!</text></svg>` },
+
+  { id:5, cat:'world', flag:'🇲🇽', country:'Mexico', hint:'I can see a colorful star Piñata!',
+    q:'In Mexico during Las Posadas, what do kids hit to get candy and fruit?',
+    opts:['A colorful Star Piñata!','A Snowman','A Giant Drum','A Bell'], ans:0,
+    fact:'Traditional Mexican Christmas piñatas have 7 colorful points and burst open with delicious sweets!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#312e81"/><line x1="200" y1="0" x2="200" y2="95" stroke="#fbbf24" stroke-width="4"/><g class="anim-wiggle"><polygon points="200,70 222,120 275,120 232,152 248,205 200,172 152,205 168,152 125,120 178,120" fill="#ec4899" stroke="#fde047" stroke-width="5"/><circle cx="200" cy="145" r="24" fill="#38bdf8"/><circle cx="200" cy="145" r="12" fill="#facc15"/></g><text x="110" y="255" font-size="28">🍬</text><text x="195" y="268" font-size="28">🍭</text><text x="275" y="255" font-size="28">🍫</text></svg>` },
+
+  { id:6, cat:'world', flag:'🇸🇪', country:'Sweden', hint:'I can see a giant straw goat!',
+    q:'In Sweden, towns build a giant Christmas animal made out of golden straw. What animal is it?',
+    opts:['A Giant Goat (Yule Goat)','A Giant Elephant','A Giant Frog','A Giant Lion'], ans:0,
+    fact:'The famous Gävle Goat in Sweden is over 13 meters tall and made completely of straw with red ribbons!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#0c4a6e"/><rect x="0" y="230" width="400" height="70" fill="#e0f2fe"/><g class="anim-float"><rect x="135" y="130" width="130" height="55" rx="14" fill="#eab308" stroke="#ca8a04" stroke-width="4"/><rect x="148" y="185" width="18" height="55" fill="#eab308"/><rect x="234" y="185" width="18" height="55" fill="#eab308"/><circle cx="268" cy="115" r="24" fill="#eab308"/><path d="M265 95 C255 60 220 65 230 90" fill="none" stroke="#ca8a04" stroke-width="8" stroke-linecap="round"/><rect x="190" y="130" width="18" height="55" fill="#dc2626"/><circle cx="275" cy="112" r="4" fill="#0f172a"/></g></svg>` },
+
+  { id:7, cat:'world', flag:'🇮🇹', country:'Italy', hint:'I can see a kind witch flying on a broom!',
+    q:'In Italy, a kind old witch named La Befana flies on a broomstick to deliver what to kids?',
+    opts:['Candy & Gifts in stockings!','Homework','Broccoli','Snowballs'], ans:0,
+    fact:'On January 5th, La Befana flies across Italy leaving candy for good kids and sweet black sugar "coal" for cheeky ones!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e1b4b"/><circle cx="320" cy="70" r="35" fill="#fef08a"/><g class="anim-float"><line x1="80" y1="195" x2="310" y2="155" stroke="#92400e" stroke-width="8" stroke-linecap="round"/><polygon points="80,195 40,180 48,218" fill="#eab308"/><circle cx="195" cy="130" r="20" fill="#fed7aa"/><polygon points="168,118 222,118 195,65" fill="#7e22ce"/><path d="M175 150 L215 150 L225 185 L165 185 Z" fill="#6b21a8"/><text x="235" y="215" font-size="30">🍬</text><text x="145" y="235" font-size="30">🧦</text></g></svg>` },
+
+  { id:8, cat:'world', flag:'🇫🇷', country:'France', hint:'I can see a chocolate log cake!',
+    q:'In France, what does the famous Christmas dessert "Bûche de Noël" look like?',
+    opts:['A Chocolate Tree Log!','A Snowman Hat','A Starfish','A Soccer Ball'], ans:0,
+    fact:'Bûche de Noël means "Yule Log"! Bakers decorate it with frosting bark and cute little meringue mushrooms!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e293b"/><ellipse cx="200" cy="230" rx="150" ry="26" fill="#cbd5e1"/><g class="anim-float"><rect x="95" y="135" width="210" height="80" rx="35" fill="#78350f" stroke="#451a03" stroke-width="5"/><ellipse cx="115" cy="175" rx="22" ry="38" fill="#fef3c7" stroke="#78350f" stroke-width="5"/><circle cx="115" cy="175" r="10" fill="none" stroke="#92400e" stroke-width="3"/><circle cx="200" cy="128" r="14" fill="#ef4444"/><rect x="195" y="128" width="10" height="12" fill="#fff"/><circle cx="250" cy="130" r="12" fill="#22c55e"/></g></svg>` },
+
+  { id:9, cat:'world', flag:'🇮🇸', country:'Iceland', hint:'I can see books and hot chocolate!',
+    q:'In Iceland, people celebrate "Jolabokaflod" on Christmas Eve by gifting each other what?',
+    opts:['Books & reading with hot cocoa!','Skateboards','Bicycles','Umbrellas'], ans:0,
+    fact:'"Jolabokaflod" means "Christmas Book Flood"! Everyone gets a brand-new book and reads cozy in bed with hot chocolate.',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#0f172a"/><g class="anim-float"><rect x="85" y="120" width="110" height="120" rx="10" fill="#ef4444" stroke="#fbbf24" stroke-width="4"/><rect x="195" y="120" width="110" height="120" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="4"/><line x1="215" y1="150" x2="285" y2="150" stroke="#94a3b8" stroke-width="4"/><line x1="215" y1="175" x2="285" y2="175" stroke="#94a3b8" stroke-width="4"/><text x="140" y="190" text-anchor="middle" font-size="38">📖</text></g><text x="330" y="110" font-size="45" class="anim-wiggle">☕</text></svg>` },
+
+  { id:10, cat:'world', flag:'🇳🇴', country:'Norway', hint:'I can see brooms hidden in a closet!',
+    q:'In Norway, what funny household item do people hide in a closet on Christmas Eve?',
+    opts:['All the Broomsticks!','All the Spoons','All the Pillows','All the Shoes'], ans:0,
+    fact:'An old Norwegian legend says playful witches look for brooms on Christmas Eve, so people hide them for fun!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e293b"/><rect x="110" y="45" width="180" height="220" rx="12" fill="#78350f" stroke="#fbbf24" stroke-width="5"/><line x1="200" y1="45" x2="200" y2="265" stroke="#451a03" stroke-width="5"/><circle cx="185" cy="155" r="7" fill="#fbbf24"/><circle cx="215" cy="155" r="7" fill="#fbbf24"/><text x="200" y="120" text-anchor="middle" font-size="60" class="anim-wiggle">🧹</text><text x="200" y="245" text-anchor="middle" font-size="22" fill="#fde047" font-weight="900">🤫 SHHH!</text></svg>` },
+
+  { id:11, cat:'world', flag:'🇵🇭', country:'Philippines', hint:'I can see a glowing star lantern!',
+    q:'In the Philippines, Christmas starts in SEPTEMBER! What is this glowing star lantern called?',
+    opts:['A Parol!','A Disco Ball','A Kite','A Snowflake'], ans:0,
+    fact:'The Philippines has the longest Christmas season in the world, and streets sparkle with colorful Parol star lanterns!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#090d26"/><g class="anim-glow"><polygon points="200,35 232,115 315,115 248,165 275,245 200,195 125,245 152,165 85,115 168,115" fill="#facc15" stroke="#ec4899" stroke-width="6"/><circle cx="200" cy="145" r="32" fill="#38bdf8"/><circle cx="200" cy="145" r="16" fill="#fff"/></g><line x1="165" y1="220" x2="155" y2="285" stroke="#ec4899" stroke-width="6"/><line x1="235" y1="220" x2="245" y2="285" stroke="#22c55e" stroke-width="6"/></svg>` },
+
+  { id:12, cat:'world', flag:'🇪🇸', country:'Spain', hint:'I can see a smiling wooden log with a red hat!',
+    q:'In Catalonia (Spain), kids take care of a smiling wooden Christmas log wearing a red hat! What does it give them?',
+    opts:['Candy & small gifts!','Ice cream','Rocks','Pencils'], ans:0,
+    fact:'Caga Tió ("Christmas Log") is kept warm with a blanket and fed orange peels until Christmas when it gives treats!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e293b"/><g class="anim-wiggle"><rect x="95" y="135" width="210" height="80" rx="32" fill="#92400e" stroke="#451a03" stroke-width="5"/><rect x="190" y="132" width="115" height="86" rx="14" fill="#dc2626"/><circle cx="135" cy="168" r="7" fill="#fff"/><circle cx="165" cy="168" r="7" fill="#fff"/><circle cx="135" cy="168" r="3" fill="#000"/><circle cx="165" cy="168" r="3" fill="#000"/><path d="M135 190 Q150 205 165 190" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M120 135 C120 95 165 95 170 135 Z" fill="#ef4444"/></g></svg>` },
+
+  { id:13, cat:'world', flag:'🇳🇱', country:'Netherlands', hint:'I can see wooden shoes with carrots!',
+    q:'In the Netherlands, why do kids put carrots inside their wooden clogs by the door?',
+    opts:['For Sinterklaas’s white horse!','To make carrot soup','For a rabbit','For Santa’s cat'], ans:0,
+    fact:'Kids leave carrots and hay in their wooden shoes for Sinterklaas’s horse, and wake up to find sweets inside!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e3a8a"/><rect x="0" y="235" width="400" height="65" fill="#78350f"/><g class="anim-float"><path d="M120 235 H275 C305 235 315 190 275 180 L215 170 V140 H145 L120 190 Z" fill="#facc15" stroke="#ca8a04" stroke-width="5"/><polygon points="160,150 185,150 172,75" fill="#f97316"/><path d="M172 75 L160 55 M172 75 L185 55" stroke="#22c55e" stroke-width="5"/></g></svg>` },
+
+  { id:14, cat:'world', flag:'🇫🇮', country:'Finland', hint:'I can see the Northern Lights in the sky!',
+    q:'Which snowy country is famous for Santa Claus Village in Lapland and the glowing Northern Lights?',
+    opts:['Finland!','Egypt','Thailand','Peru'], ans:0,
+    fact:'Rovaniemi in Finland is the official hometown of Santa Claus, where you can cross the Arctic Circle!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#020617"/><path d="M0 95 Q120 30 220 90 T400 70" fill="none" stroke="#34d399" stroke-width="22" opacity="0.55" class="anim-glow"/><path d="M0 120 Q150 60 260 115 T400 95" fill="none" stroke="#38bdf8" stroke-width="14" opacity="0.45"/><rect x="0" y="220" width="400" height="80" fill="#f1f5f9"/><rect x="145" y="155" width="110" height="75" fill="#b91c1c"/><polygon points="130,155 200,105 270,155" fill="#fff"/><rect x="185" y="185" width="30" height="45" fill="#fde047"/></svg>` },
+
+  { id:15, cat:'world', flag:'🇺🇸', country:'USA', hint:'I can see cookies, milk, and a funny sweater!',
+    q:'In the USA, what classic snack do kids leave out for Santa on Christmas Eve?',
+    opts:['Cookies & Milk!','Ramen Noodles','Watermelon','Popcorn'], ans:0,
+    fact:'Leaving chocolate chip cookies and cold milk for Santa (and wearing wild Ugly Christmas Sweaters) is a huge US tradition!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e293b"/><rect x="0" y="225" width="400" height="75" fill="#991b1b"/><g class="anim-float"><ellipse cx="155" cy="215" rx="68" ry="18" fill="#e2e8f0"/><circle cx="135" cy="198" r="22" fill="#d97706"/><circle cx="172" cy="200" r="22" fill="#b45309"/><circle cx="130" cy="192" r="3" fill="#451a03"/><circle cx="142" cy="202" r="3" fill="#451a03"/><circle cx="170" cy="195" r="3" fill="#451a03"/><rect x="255" y="115" width="60" height="105" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/></g></svg>` },
+
+  { id:16, cat:'world', flag:'🇨🇦', country:'Canada', hint:'I can see a letter with H0H 0H0!',
+    q:'In Canada, you can mail a real letter to Santa! What is Santa’s funny official postal code?',
+    opts:['H0H 0H0!','A1B 2C3','123 456','Z9Z 9Z9'], ans:0,
+    fact:'Canada Post really created the postal code "H0H 0H0" (Ho Ho Ho!) so volunteers can reply to kids’ letters!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#7f1d1d"/><g class="anim-float"><rect x="65" y="75" width="270" height="160" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="5"/><text x="200" y="130" text-anchor="middle" font-size="22" fill="#991b1b" font-weight="900">TO: SANTA CLAUS 🎅</text><text x="200" y="180" text-anchor="middle" font-size="38" fill="#15803d" font-weight="900">H0H 0H0</text><rect x="275" y="90" width="42" height="42" rx="6" fill="#dc2626"/><text x="296" y="118" text-anchor="middle" font-size="22">🍁</text></g></svg>` },
+
+  { id:17, cat:'world', flag:'🇧🇷', country:'Brazil', hint:'I can see a giant tree floating on water!',
+    q:'In Rio de Janeiro, Brazil, where do they build one of the world’s tallest Christmas trees?',
+    opts:['Floating on a lake!','On a train','Inside a cave','On a hot air balloon'], ans:0,
+    fact:'Brazil’s famous floating Christmas tree shines with millions of lights and summer fireworks over the water!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#0f172a"/><rect x="0" y="215" width="400" height="85" fill="#0369a1"/><polygon points="200,35 135,220 265,220" fill="#22c55e" stroke="#fde047" stroke-width="4"/><text x="200" y="42" text-anchor="middle" font-size="32" class="anim-glow">⭐</text><text x="85" y="85" font-size="36" class="anim-glow">🎆</text><text x="290" y="95" font-size="36" class="anim-glow">🎇</text></svg>` },
+
+  { id:18, cat:'world', flag:'🇺🇦', country:'Ukraine', hint:'I can see a sparkly spider web on the tree!',
+    q:'In Ukraine, putting what sparkly ornament on a Christmas tree is a symbol of GOOD LUCK?',
+    opts:['A Sparkly Spider Web!','A Rubber Duck','A Banana','A Soccer Shoe'], ans:0,
+    fact:'A sweet Ukrainian folk tale says a spider spun a web on a poor family’s tree that turned into sparkling silver and gold!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#172554"/><polygon points="200,25 75,275 325,275" fill="#166534"/><g stroke="#e2e8f0" stroke-width="2.5" opacity="0.9" class="anim-glow"><circle cx="200" cy="155" r="20" fill="none"/><circle cx="200" cy="155" r="40" fill="none"/><circle cx="200" cy="155" r="60" fill="none"/><line x1="140" y1="155" x2="260" y2="155"/><line x1="200" y1="95" x2="200" y2="215"/><line x1="158" y1="113" x2="242" y2="197"/><line x1="242" y1="113" x2="158" y2="197"/></g><text x="200" y="165" text-anchor="middle" font-size="26">🕷️</text></svg>` },
+
+  { id:19, cat:'world', flag:'🇻🇪', country:'Venezuela', hint:'I can see kids on roller skates!',
+    q:'In Caracas, Venezuela, how do many kids travel down the streets on Christmas morning?',
+    opts:['On Roller Skates!','On Camels','In Submarines','On Pogo Sticks'], ans:0,
+    fact:'Cars are blocked from certain streets in Caracas so families and kids can roller-skate safely to Christmas morning church!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e293b"/><rect x="0" y="220" width="400" height="80" fill="#475569"/><line x1="0" y1="260" x2="400" y2="260" stroke="#facc15" stroke-width="6" stroke-dasharray="24 18"/><g class="anim-float"><text x="155" y="205" font-size="85">🛼</text><text x="235" y="140" font-size="45">🎄</text></g></svg>` },
+
+  { id:20, cat:'world', flag:'🇰🇷', country:'South Korea', hint:'I can see Santa Harabeoji with a cake!',
+    q:'In South Korea, Santa is called "Santa Harabeoji" (Grandpa Santa) and sometimes wears what color suit besides red?',
+    opts:['Blue!','Neon Yellow','Polka Dot Pink','Invisible'], ans:0,
+    fact:'In South Korea, Santa Harabeoji is often seen in red or blue, and Christmas cakes are super popular!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#0f172a"/><g class="anim-float"><circle cx="200" cy="115" r="32" fill="#fed7aa"/><path d="M168 105 Q200 50 232 105 Z" fill="#2563eb"/><circle cx="200" cy="60" r="9" fill="#fff"/><path d="M172 125 Q200 165 228 125 Z" fill="#fff"/><rect x="160" y="150" width="80" height="85" rx="16" fill="#2563eb"/><text x="275" y="195" font-size="52">🎂</text></g><text x="85" y="95" font-size="34">🇰🇷</text></svg>` },
+
+  // --- 10 FUNNY CHRISTMAS ---
+  { id:21, cat:'funny', flag:'😂', country:'Funny', hint:'I can see Santa’s boots in the chimney!',
+    q:'Uh-oh! What happened to Santa Claus in this picture?',
+    opts:['He is stuck upside-down in the chimney!','He is swimming','He is playing guitar','He is taking a nap'], ans:0,
+    fact:'Too many Christmas cookies! Santa’s boots are kicking in the air—somebody call Rudolph to pull him out!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#0f172a"/><rect x="130" y="160" width="140" height="140" fill="#991b1b" stroke="#fca5a5" stroke-width="4"/><rect x="120" y="148" width="160" height="22" rx="6" fill="#fff"/><g class="anim-wiggle"><rect x="162" y="75" width="26" height="75" rx="8" fill="#dc2626"/><rect x="212" y="75" width="26" height="75" rx="8" fill="#dc2626"/><rect x="155" y="55" width="38" height="26" rx="8" fill="#0f172a"/><rect x="207" y="55" width="38" height="26" rx="8" fill="#0f172a"/></g><text x="200" y="42" text-anchor="middle" font-size="22" fill="#fde047" font-weight="900">HO HO... HELP!! 😅</text></svg>` },
+
+  { id:22, cat:'funny', flag:'😂', country:'Funny', hint:'I can see a cheeky cat on the tree!',
+    q:'Look at this mischievous orange cat! What is it doing to the Christmas tree?',
+    opts:['Knocking off all the ornaments!','Watering the tree','Singing Jingle Bells','Wrapping presents'], ans:0,
+    fact:'Cats LOVE shiny Christmas ornaments—every cat owner knows the tree is basically a giant cat playground!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e1b4b"/><g class="anim-wiggle"><polygon points="200,30 90,270 310,270" fill="#15803d"/></g><text x="200" y="155" text-anchor="middle" font-size="64" class="anim-wiggle">😼</text><circle cx="115" cy="215" r="14" fill="#ef4444" class="anim-float"/><circle cx="290" cy="195" r="14" fill="#fbbf24" class="anim-float"/><text x="200" y="290" text-anchor="middle" font-size="20" fill="#fda4af" font-weight="900">MEOW! TIMBERRR! 💥</text></svg>` },
+
+  { id:23, cat:'funny', flag:'😂', country:'Funny', hint:'I can see a snowman wearing sunglasses!',
+    q:'Wait a second! Why is this cool Snowman in BIG trouble on the sunny beach?',
+    opts:['He is going to MELT!','He forgot his scarf','He lost his skis','He is too cold'], ans:0,
+    fact:'Drinking coconut juice under a hot summer sun is super cool... until you turn into a puddle! 💧',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#38bdf8"/><circle cx="330" cy="55" r="35" fill="#fde047" class="anim-glow"/><rect x="0" y="220" width="400" height="80" fill="#fde68a"/><g class="anim-float"><circle cx="190" cy="200" r="38" fill="#fff"/><circle cx="190" cy="142" r="28" fill="#fff"/><rect x="170" y="132" width="40" height="12" rx="4" fill="#0f172a"/><polygon points="190,148 220,154 190,160" fill="#f97316"/><text x="245" y="185" font-size="42">🥥</text></g></svg>` },
+
+  { id:24, cat:'funny', flag:'😂', country:'Funny', hint:'I can see Rudolph’s super bright red nose!',
+    q:'It’s super foggy! What is Rudolph’s giant glowing red nose acting like?',
+    opts:['A super bright Lighthouse beam!','A tomato','A balloon','A cherry pie'], ans:0,
+    fact:'With a nose that bright, even airplanes and ships can see Rudolph coming from miles away!',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e293b"/><polygon points="185,155 400,60 400,250" fill="#ef4444" opacity="0.35" class="anim-glow"/><circle cx="135" cy="155" r="45" fill="#92400e"/><path d="M115 115 L95 70 M155 115 L175 70" stroke="#78350f" stroke-width="8" stroke-linecap="round"/><circle cx="182" cy="155" r="18" fill="#ef4444" class="anim-glow"/><circle cx="145" cy="140" r="5" fill="#fff"/></svg>` },
+
+  { id:25, cat:'funny', flag:'😂', country:'Funny', hint:'I can see a running gingerbread man!',
+    q:'Run, run as fast as you can! Who is chasing this speedy Gingerbread Man?',
+    opts:['A giant excited Puppy!','A sleepy Snail','A Penguin','A Goldfish'], ans:0,
+    fact:'"You can’t catch me, I’m the Gingerbread Man!" — Good luck outrunning a hungry puppy! 🐶',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#0f172a"/><rect x="0" y="230" width="400" height="70" fill="#e2e8f0"/><text x="275" y="200" font-size="78" class="anim-wiggle">🍪</text><text x="95" y="210" font-size="95" class="anim-float">🐶</text><text x="210" y="80" text-anchor="middle" font-size="24" fill="#fde047" font-weight="900">💨 TURBO RUN!! 💨</text></svg>` },
+
+  { id:26, cat:'funny', flag:'😂', country:'Funny', hint:'I can see an elf and a giant T-Rex!',
+    q:'Why is Santa’s poor Elf scratching his head in this picture?',
+    opts:['He has to gift-wrap a giant T-Rex!','He lost his hat','He is hungry','He broke his sleigh'], ans:0,
+    fact:'You’re going to need about 500 rolls of wrapping paper and a VERY big ribbon for a dinosaur! 🦖🎁',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e293b"/><text x="195" y="215" font-size="115" class="anim-wiggle">🦖</text><text x="225" y="120" font-size="45">🎀</text><text x="75" y="220" font-size="68">🧝</text><text x="200" y="55" text-anchor="middle" font-size="22" fill="#86efac" font-weight="900">Need more tape!! 🎁</text></svg>` },
+
+  { id:27, cat:'funny', flag:'😂', country:'Funny', hint:'I can see cool reindeer with sunglasses!',
+    q:'Santa’s Reindeer put on cool sunglasses and upgraded the sleigh with what?',
+    opts:['A Turbo Racing Wheel!','A Swimming Pool','A Trampoline','A Pizza Oven'], ans:0,
+    fact:'Buckle up, Santa! These turbo reindeer are going to deliver every present in 5 minutes flat! 🏎️🦌',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#0c4a6e"/><g class="anim-float"><text x="140" y="185" font-size="95">🦌</text><text x="240" y="195" font-size="65">🛞</text><rect x="165" y="125" width="46" height="14" rx="4" fill="#0f172a"/></g><text x="200" y="65" text-anchor="middle" font-size="26" fill="#fde047" font-weight="900">⚡ TURBO SLEIGH! ⚡</text></svg>` },
+
+  { id:28, cat:'funny', flag:'😂', country:'Funny', hint:'I can see penguins throwing snowballs!',
+    q:'What epic winter battle are these Santa-hat Penguins having?',
+    opts:['A Giant Snowball Fight!','A Cooking Contest','A Chess Match','A Dance Battle'], ans:0,
+    fact:'Duck! Incoming snowballs! Never challenge a penguin to a snowball fight—they have home-ice advantage! 🐧❄️',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#0369a1"/><rect x="0" y="220" width="400" height="80" fill="#f8fafc"/><text x="65" y="215" font-size="75" class="anim-wiggle">🐧</text><text x="260" y="215" font-size="75" class="anim-wiggle">🐧</text><circle cx="170" cy="120" r="14" fill="#fff" class="anim-float"/><circle cx="235" cy="95" r="14" fill="#fff" class="anim-float"/><text x="200" y="55" text-anchor="middle" font-size="24" fill="#fde047" font-weight="900">❄️ SNOWBALL FIGHT! ❄️</text></svg>` },
+
+  { id:29, cat:'funny', flag:'😂', country:'Funny', hint:'I can see a polar bear with lots of socks!',
+    q:'Even though he has thick fur, what silly thing is this Polar Bear wearing to stay warm?',
+    opts:['5 Mismatched Socks & Scarves!','A Spacesuit','Flip-flops','A Raincoat'], ans:0,
+    fact:'You can never have too many cozy striped socks and scarves in the freezing Arctic! 🐻‍❄️🧦🧣',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e3a8a"/><text x="150" y="195" font-size="105" class="anim-float">🐻‍❄️</text><text x="70" y="120" font-size="42">🧦</text><text x="285" y="120" font-size="42">🧣</text><text x="80" y="245" font-size="42">🧣</text><text x="280" y="245" font-size="42">🧦</text></svg>` },
+
+  { id:30, cat:'funny', flag:'😂', country:'Funny', hint:'I can see giant green broccoli in Santa’s bag!',
+    q:'OOPS! Santa scratched his head because he accidentally packed his bag full of what instead of toys?',
+    opts:['Giant Green Broccoli!','Gold Coins','Teddy Bears','Video Games'], ans:0,
+    fact:'Ho ho... oops! Healthy veggies are great, but kids might be pretty surprised to find giant broccoli under the tree! 🥦🎅',
+    svg:`<svg viewBox="0 0 400 300" class="w-full h-full"><rect width="400" height="300" fill="#1e293b"/><text x="80" y="215" font-size="85">🎅</text><text x="210" y="210" font-size="95" class="anim-wiggle">🥦</text><text x="200" y="65" text-anchor="middle" font-size="24" fill="#86efac" font-weight="900">WRONG BAG, SANTA!! 😅</text></svg>` }
+];
+
+let quizFilter = 'all';
+let currentQuizId = 1;
+let quizAnswered = false;
+
+function getFilteredQuizzes() {
+  if (quizFilter === 'all') return QUIZ_DATA;
+  return QUIZ_DATA.filter(q => q.cat === quizFilter);
+}
+
+function setQuizFilter(f) {
+  quizFilter = f;
+  ['all','world','funny'].forEach(k => {
+    document.getElementById('qFilter-' + k).className = k === f
+      ? 'btn-3d px-4 py-2 rounded-xl font-extrabold text-sm bg-amber-400 text-slate-950'
+      : 'btn-3d px-4 py-2 rounded-xl font-extrabold text-sm bg-slate-800 text-slate-200 border border-slate-600';
+  });
+  const list = getFilteredQuizzes();
+  if (!list.some(q => q.id === currentQuizId)) currentQuizId = list[0].id;
+  renderCurrentQuiz();
+  renderQuizGrid();
+}
+
+function pickRandomUnplayedQuiz() {
+  const list = getFilteredQuizzes();
+  let pool = list.filter(q => !state.completedQuizzes.includes(q.id));
+  if (pool.length === 0) pool = list;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  currentQuizId = pick.id;
+  renderCurrentQuiz();
+  playTick();
+}
+
+function toggleQuizGrid() {
+  const d = document.getElementById('quizGridDrawer');
+  d.classList.toggle('hidden');
+  if (!d.classList.contains('hidden')) renderQuizGrid();
+}
+
+function renderQuizGrid() {
+  document.getElementById('quizCompletedCount').textContent = state.completedQuizzes.length;
+  const grid = document.getElementById('quizSelectorGrid');
+  grid.innerHTML = getFilteredQuizzes().map(q => {
+    const done = state.completedQuizzes.includes(q.id);
+    const cur = q.id === currentQuizId;
+    return `
+      <button onclick="currentQuizId=${q.id}; renderCurrentQuiz(); toggleQuizGrid();"
+        class="py-2 px-1 rounded-xl font-extrabold text-xs border transition-all ${cur ? 'bg-amber-400 text-slate-950 border-white scale-105' : done ? 'bg-emerald-700/50 text-emerald-200 border-emerald-500' : 'bg-slate-800 text-slate-200 border-slate-600 hover:bg-slate-700'}">
+        ${q.flag} #${q.id}
+      </button>
+    `;
+  }).join('');
+}
+
+function renderCurrentQuiz() {
+  const q = QUIZ_DATA.find(x => x.id === currentQuizId) || QUIZ_DATA[0];
+  quizAnswered = false;
+  document.getElementById('quizCompletedCount').textContent = state.completedQuizzes.length;
+  document.getElementById('quizCategoryBadge').textContent = q.cat === 'world'
+    ? `🌍 WORLD CHRISTMAS • ${q.flag} ${q.country.toUpperCase()}`
+    : `😂 FUNNY CHRISTMAS`;
+  document.getElementById('quizNumberBadge').textContent = `#${q.id} / 30`;
+  document.getElementById('quizSpeakingHint').textContent = `🗣️ Speaking Hint: "${q.hint}"`;
+  document.getElementById('quizSvgContainer').innerHTML = q.svg;
+  document.getElementById('quizQuestionText').textContent = q.q;
+  document.getElementById('quizFeedbackBox').classList.add('hidden');
+
+  const letters = ['A','B','C','D'];
+  const colors = ['from-sky-600 to-blue-700','from-emerald-600 to-teal-700','from-amber-500 to-orange-600','from-fuchsia-600 to-purple-700'];
+  document.getElementById('quizOptionsGrid').innerHTML = q.opts.map((opt, idx) => `
+    <button onclick="answerQuiz(${idx})" id="qOpt-${idx}"
+      class="btn-3d p-4 rounded-2xl bg-gradient-to-br ${colors[idx]} text-white text-left font-extrabold text-base sm:text-lg border-2 border-white/25 flex items-center gap-3">
+      <span class="w-9 h-9 rounded-xl bg-slate-950/40 flex items-center justify-center font-display text-xl shrink-0">${letters[idx]}</span>
+      <span>${opt}</span>
+    </button>
+  `).join('');
+}
+
+function answerQuiz(idx) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = QUIZ_DATA.find(x => x.id === currentQuizId);
+  if (!state.completedQuizzes.includes(q.id)) {
+    state.completedQuizzes.push(q.id);
+    saveState();
+  }
+  document.getElementById('quizCompletedCount').textContent = state.completedQuizzes.length;
+
+  const isCorrect = idx === q.ans;
+  q.opts.forEach((_, i) => {
+    const btn = document.getElementById('qOpt-' + i);
+    if (i === q.ans) btn.className = 'p-4 rounded-2xl bg-emerald-500 text-white text-left font-extrabold text-base sm:text-lg border-4 border-white flex items-center gap-3 scale-[1.02]';
+    else if (i === idx && !isCorrect) btn.className = 'p-4 rounded-2xl bg-rose-700 text-white text-left font-extrabold text-base sm:text-lg border-2 border-rose-300 opacity-75 flex items-center gap-3';
+    else btn.classList.add('opacity-40');
+  });
+
+  const fb = document.getElementById('quizFeedbackBox');
+  fb.classList.remove('hidden');
+  if (isCorrect) {
+    fb.className = 'rounded-2xl p-4 border-2 border-emerald-400 bg-emerald-950/80 space-y-2';
+    document.getElementById('quizFeedbackTitle').innerHTML = '🎉 CORRECT! +100 POINTS!';
+    if (state.activeTeamId) addScore(state.activeTeamId, 100);
+    playWinFanfare();
+    launchConfetti(85);
+  } else {
+    fb.className = 'rounded-2xl p-4 border-2 border-rose-400 bg-rose-950/80 space-y-2';
+    document.getElementById('quizFeedbackTitle').innerHTML = `😅 Nice try! The answer is: ${q.opts[q.ans]}`;
+    playBoing();
+  }
+  document.getElementById('quizFunFact').textContent = '💡 Fun Fact: ' + q.fact;
+}
+
+/* ============================================================================
+   7. MODE 3: EPIC TIE-BREAKER ARENA (4 MINI-GAMES)
+   ============================================================================ */
+function renderTieDetector() {
+  const ties = getTiedGroups();
+  const container = document.getElementById('detectedTiesButtons');
+  const txt = document.getElementById('tieStatusText');
+  if (ties.length === 0) {
+    txt.textContent = 'No ties right now — or pick ANY two teams below for a bonus showdown!';
+    container.innerHTML = '';
+  } else {
+    txt.textContent = `⚡ ${ties.length} tie(s) detected on the leaderboard! Click a tie to load them instantly:`;
+    container.innerHTML = ties.map(([score, arr]) => `
+      <button onclick="loadTiePair('${arr[0].id}','${arr[1].id}')"
+        class="btn-3d px-3 py-1.5 rounded-xl bg-rose-600 text-white font-extrabold text-xs sm:text-sm animate-pulse">
+        ⚡ ${arr[0].mascot} ${escapeHtml(arr[0].name)} vs ${arr[1].mascot} ${escapeHtml(arr[1].name)} (${score} pts)
+      </button>
+    `).join('');
+  }
+}
+
+function populateTieBreakerSelects() {
+  const selA = document.getElementById('tbTeamA');
+  const selB = document.getElementById('tbTeamB');
+  const prevA = selA.value;
+  const prevB = selB.value;
+  const opts = state.teams.map(t => `<option value="${t.id}">${t.mascot} ${escapeHtml(t.name)} (${t.score} pts)</option>`).join('');
+  selA.innerHTML = opts;
+  selB.innerHTML = opts;
+  if (prevA && state.teams.some(t => t.id === prevA)) selA.value = prevA;
+  if (prevB && state.teams.some(t => t.id === prevB)) selB.value = prevB;
+  else if (state.teams.length > 1) selB.selectedIndex = 1;
+  syncTieTeamLabels();
+}
+document.getElementById('tbTeamA').addEventListener('change', syncTieTeamLabels);
+document.getElementById('tbTeamB').addEventListener('change', syncTieTeamLabels);
+
+function loadTiePair(idA, idB) {
+  populateTieBreakerSelects();
+  document.getElementById('tbTeamA').value = idA;
+  document.getElementById('tbTeamB').value = idB;
+  syncTieTeamLabels();
+  playChime();
+}
+
+function getTBTeams() {
+  const tA = state.teams.find(t => t.id === document.getElementById('tbTeamA').value) || state.teams[0];
+  const tB = state.teams.find(t => t.id === document.getElementById('tbTeamB').value) || state.teams[1] || state.teams[0];
+  return [tA, tB];
+}
+
+function syncTieTeamLabels() {
+  const [tA, tB] = getTBTeams();
+  if (!tA || !tB) return;
+  document.getElementById('rpsNameA').textContent = `${tA.mascot} ${tA.name}`;
+  document.getElementById('rpsNameB').textContent = `${tB.mascot} ${tB.name}`;
+  document.getElementById('wheelBtnA').textContent = `Spin: ${tA.mascot} ${tA.name}`;
+  document.getElementById('wheelBtnB').textContent = `Spin: ${tB.mascot} ${tB.name}`;
+  document.getElementById('presBtnA').textContent = `${tA.mascot} ${tA.name}`;
+  document.getElementById('presBtnB').textContent = `${tB.mascot} ${tB.name}`;
+  document.getElementById('diceNameA').textContent = `${tA.mascot} ${tA.name}`;
+  document.getElementById('diceNameB').textContent = `${tB.mascot} ${tB.name}`;
+}
+
+function setTieGame(g) {
+  ['rps','wheel','present','dice'].forEach(k => {
+    document.getElementById('tbGame-' + k).classList.toggle('hidden', k !== g);
+    document.getElementById('tbTab-' + k).className = k === g
+      ? 'btn-3d py-3 px-2 rounded-2xl font-display text-sm sm:text-base bg-amber-400 text-slate-950'
+      : 'btn-3d py-3 px-2 rounded-2xl font-display text-sm sm:text-base bg-slate-800 text-slate-200 border border-slate-600';
+  });
+  if (g === 'wheel') drawLuckyWheel();
+  if (g === 'present') initPresents();
+}
+
+// --- TIE GAME 1: ROCK PAPER SCISSORS ---
+let rpsMode = 'secret';
+let rpsPick = { A: null, B: null };
+const RPS_EMOJI = { rock: '✊', paper: '🖐️', scissors: '✌️' };
+
+function setRPSMode(m) {
+  rpsMode = m;
+  rpsPick = { A: null, B: null };
+  document.getElementById('rpsModeSecret').className = m === 'secret' ? 'px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white' : 'px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 text-slate-300';
+  document.getElementById('rpsModeChaos').className = m === 'chaos' ? 'px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white' : 'px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-800 text-slate-300';
+  document.getElementById('rpsBtnsA').classList.toggle('hidden', m === 'chaos');
+  document.getElementById('rpsBtnsB').classList.toggle('hidden', m === 'chaos');
+  document.getElementById('rpsStatusA').textContent = m === 'chaos' ? 'Ready for random roll!' : 'Waiting for pick...';
+  document.getElementById('rpsStatusB').textContent = m === 'chaos' ? 'Ready for random roll!' : 'Waiting for pick...';
+}
+
+function pickRPS(side, choice) {
+  rpsPick[side] = choice;
+  document.getElementById('rpsStatus' + side).textContent = '🔒 LOCKED IN!';
+  document.getElementById('rpsHand' + side).textContent = '🎁';
+  playTick();
+}
+
+function shootRPS() {
+  const choices = ['rock','paper','scissors'];
+  const pA = rpsMode === 'chaos' ? choices[Math.floor(Math.random()*3)] : (rpsPick.A || choices[Math.floor(Math.random()*3)]);
+  const pB = rpsMode === 'chaos' ? choices[Math.floor(Math.random()*3)] : (rpsPick.B || choices[Math.floor(Math.random()*3)]);
+  const handA = document.getElementById('rpsHandA');
+  const handB = document.getElementById('rpsHandB');
+  const banner = document.getElementById('rpsBanner');
+
+  handA.textContent = '✊'; handB.textContent = '✊';
+  handA.classList.add('rps-bounce'); handB.classList.add('rps-bounce');
+  const words = ['ROCK...', 'PAPER...', 'SCISSORS...', 'SHOOT!!'];
+  let step = 0;
+  const t = setInterval(() => {
+    banner.textContent = words[step];
+    playTick();
+    step++;
+    if (step >= words.length) {
+      clearInterval(t);
+      handA.classList.remove('rps-bounce'); handB.classList.remove('rps-bounce');
+      handA.textContent = RPS_EMOJI[pA];
+      handB.textContent = RPS_EMOJI[pB];
+      const [tA, tB] = getTBTeams();
+      const prize = parseInt(document.getElementById('tbPrizePts').value) || 100;
+      if (pA === pB) {
+        banner.textContent = '😲 DRAW!! SHOOT AGAIN!';
+        playBoing();
+      } else if ((pA==='rock'&&pB==='scissors')||(pA==='paper'&&pB==='rock')||(pA==='scissors'&&pB==='paper')) {
+        banner.textContent = `🏆 ${tA.name} WINS! (+${prize} PTS)`;
+        addScore(tA.id, prize);
+        playWinFanfare(); launchConfetti(80);
+      } else {
+        banner.textContent = `🏆 ${tB.name} WINS! (+${prize} PTS)`;
+        addScore(tB.id, prize);
+        playWinFanfare(); launchConfetti(80);
+      }
+      rpsPick = { A: null, B: null };
+      if (rpsMode === 'secret') {
+        document.getElementById('rpsStatusA').textContent = 'Pick again!';
+        document.getElementById('rpsStatusB').textContent = 'Pick again!';
+      }
+    }
+  }, 420);
+}
+
+// --- TIE GAME 2: CHRISTMAS LUCKY WHEEL ---
+const WHEEL_WEDGES = [
+  { label: '+100 PTS', pts: 100, color: '#ef4444' },
+  { label: '+150 PTS', pts: 150, color: '#10b981' },
+  { label: '+200 PTS', pts: 200, color: '#f59e0b' },
+  { label: '+300 JACKPOT!', pts: 300, color: '#8b5cf6' },
+  { label: 'STEAL 50!', pts: 50, steal: true, color: '#ec4899' },
+  { label: '+50 SNOW', pts: 50, color: '#06b6d4' },
+  { label: 'MYSTERY +250', pts: 250, color: '#e11d48' },
+  { label: '+75 CANDY', pts: 75, color: '#16a34a' },
+  { label: '+175 GIFT', pts: 175, color: '#2563eb' },
+  { label: '+125 ELF', pts: 125, color: '#d97706' }
+];
+let wheelAngle = 0;
+let wheelSpinning = false;
+let wheelSpinnerSide = 'A';
+
+function setWheelSpinner(s) {
+  wheelSpinnerSide = s;
+  document.getElementById('wheelBtnA').className = s === 'A' ? 'btn-3d px-4 py-2 rounded-xl bg-sky-600 text-white font-extrabold text-sm' : 'btn-3d px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-extrabold text-sm';
+  document.getElementById('wheelBtnB').className = s === 'B' ? 'btn-3d px-4 py-2 rounded-xl bg-rose-600 text-white font-extrabold text-sm' : 'btn-3d px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-extrabold text-sm';
+}
+
+function drawLuckyWheel() {
+  const canvas = document.getElementById('wheelCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const cx = canvas.width / 2, cy = canvas.height / 2, r = cx - 8;
+  const arc = (Math.PI * 2) / WHEEL_WEDGES.length;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  WHEEL_WEDGES.forEach((w, i) => {
+    const start = wheelAngle + i * arc;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, start + arc);
+    ctx.fillStyle = w.color;
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#fef3c7';
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + arc / 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 15px Nunito, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(w.label, r - 18, 6);
+    ctx.restore();
+  });
+
+  // Center Hub
+  ctx.beginPath();
+  ctx.arc(cx, cy, 32, 0, Math.PI * 2);
+  ctx.fillStyle = '#fbbf24';
+  ctx.fill();
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#ffffff';
+  ctx.stroke();
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '900 22px Fredoka, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('🎄', cx, cy + 8);
+}
+
+function spinLuckyWheel() {
+  if (wheelSpinning) return;
+  wheelSpinning = true;
+  document.getElementById('wheelResultBox').classList.add('hidden');
+  let velocity = 0.35 + Math.random() * 0.2;
+  let lastSlice = -1;
+
+  function step() {
+    wheelAngle += velocity;
+    velocity *= 0.985;
+    drawLuckyWheel();
+    const arc = (Math.PI * 2) / WHEEL_WEDGES.length;
+    const norm = ((Math.PI * 1.5 - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const sliceIdx = Math.floor(norm / arc);
+    if (sliceIdx !== lastSlice) { playTick(); lastSlice = sliceIdx; }
+
+    if (velocity > 0.003) {
+      requestAnimationFrame(step);
+    } else {
+      wheelSpinning = false;
+      const win = WHEEL_WEDGES[sliceIdx];
+      const [tA, tB] = getTBTeams();
+      const spinner = wheelSpinnerSide === 'A' ? tA : tB;
+      const other = wheelSpinnerSide === 'A' ? tB : tA;
+      const box = document.getElementById('wheelResultBox');
+      box.classList.remove('hidden');
+      if (win.steal) {
+        addScore(spinner.id, 50);
+        addScore(other.id, -50);
+        box.textContent = `😈 ${spinner.name} STOLE 50 PTS from ${other.name}!`;
+      } else {
+        addScore(spinner.id, win.pts);
+        box.textContent = `🎉 ${spinner.name} landed on ${win.label}!`;
+      }
+      playWinFanfare();
+      launchConfetti(80);
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+// --- TIE GAME 3: MYSTERY PRESENT PICK ---
+let presentPicker = 'A';
+let presentPrizes = [];
+
+function setPresentPicker(s) {
+  presentPicker = s;
+  document.getElementById('presBtnA').className = s === 'A' ? 'px-3 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-xs' : 'px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs';
+  document.getElementById('presBtnB').className = s === 'B' ? 'px-3 py-1.5 rounded-xl bg-rose-600 text-white font-bold text-xs' : 'px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs';
+}
+
+function initPresents() {
+  presentPrizes = [
+    { icon: '⭐', name: 'Golden Star!', pts: 200, good: true },
+    { icon: '🍬', name: 'Sweet Candy Cane!', pts: 100, good: true },
+    { icon: '🧦💨', name: 'Stinky Reindeer Sock!', pts: 25, good: false }
+  ].sort(() => Math.random() - 0.5);
+  document.getElementById('presentResultMsg').textContent = 'Pick a shaking gift box to unwrap!';
+  const colors = ['from-rose-500 to-red-700','from-emerald-500 to-green-700','from-sky-500 to-blue-700'];
+  document.getElementById('presentsGrid').innerHTML = presentPrizes.map((_, i) => `
+    <button onclick="openPresent(${i})" id="presBox-${i}"
+      class="gift-shake btn-3d rounded-3xl p-8 bg-gradient-to-br ${colors[i]} border-4 border-amber-300 flex flex-col items-center gap-2">
+      <span class="text-7xl">🎁</span>
+      <span class="font-display text-xl text-white">BOX #${i + 1}</span>
+    </button>
+  `).join('');
+}
+
+function openPresent(idx) {
+  const box = document.getElementById('presBox-' + idx);
+  if (box.dataset.opened) return;
+  box.dataset.opened = '1';
+  box.classList.remove('gift-shake');
+  const prize = presentPrizes[idx];
+  const [tA, tB] = getTBTeams();
+  const team = presentPicker === 'A' ? tA : tB;
+  box.innerHTML = `<span class="text-6xl">${prize.icon}</span><span class="font-display text-xl text-amber-200">${prize.name}</span><span class="font-black text-white">+${prize.pts} PTS</span>`;
+  addScore(team.id, prize.pts);
+  document.getElementById('presentResultMsg').textContent = `${team.mascot} ${team.name} unwrapped: ${prize.name} (+${prize.pts} PTS)!`;
+  if (prize.good) { playWinFanfare(); launchConfetti(70); } else { playBoing(); }
+}
+
+// --- TIE GAME 4: GIANT CHRISTMAS DICE DUEL ---
+function rollDiceDuel() {
+  const fA = document.getElementById('diceFaceA');
+  const fB = document.getElementById('diceFaceB');
+  const banner = document.getElementById('diceResultBanner');
+  fA.classList.add('dice-rolling');
+  fB.classList.add('dice-rolling');
+  banner.textContent = 'ROLLING...';
+
+  let ticks = 0;
+  const iv = setInterval(() => {
+    fA.textContent = Math.floor(Math.random() * 6) + 1;
+    fB.textContent = Math.floor(Math.random() * 6) + 1;
+    playTick();
+    ticks++;
+    if (ticks >= 12) {
+      clearInterval(iv);
+      fA.classList.remove('dice-rolling');
+      fB.classList.remove('dice-rolling');
+      const rA = Math.floor(Math.random() * 6) + 1;
+      const rB = Math.floor(Math.random() * 6) + 1;
+      fA.textContent = rA;
+      fB.textContent = rB;
+      const [tA, tB] = getTBTeams();
+      const prize = parseInt(document.getElementById('tbPrizePts').value) || 100;
+      if (rA === rB) {
+        banner.textContent = `😲 TIE ROLL (${rA} vs ${rB})! ROLL AGAIN!`;
+        playBoing();
+      } else if (rA > rB) {
+        banner.textContent = `🏆 ${tA.name} WINS! (+${prize} PTS)`;
+        addScore(tA.id, prize);
+        playWinFanfare(); launchConfetti(80);
+      } else {
+        banner.textContent = `🏆 ${tB.name} WINS! (+${prize} PTS)`;
+        addScore(tB.id, prize);
+        playWinFanfare(); launchConfetti(80);
+      }
+    }
+  }, 80);
+}
+
+/* ============================================================================
+   8. GRAND FINALE VICTORY PODIUM
+   ============================================================================ */
+function openPodium() {
+  const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+  const topScore = sorted[0]?.score || 0;
+  const firstPlaceTie = sorted.length >= 2 && topScore > 0 && sorted[0].score === sorted[1].score;
+  document.getElementById('podiumTieAlert').classList.toggle('hidden', !firstPlaceTie);
+
+  const p2 = sorted[1], p1 = sorted[0], p3 = sorted[2];
+  const card = (t, rank, hClass, bg) => t ? `
+    <div class="flex flex-col items-center">
+      <div class="text-5xl mb-1">${t.mascot}</div>
+      <div class="font-display text-base sm:text-xl text-white truncate max-w-full">${escapeHtml(t.name)}</div>
+      <div class="text-xs font-bold text-amber-200 mb-2">👑 ${escapeHtml(t.captain || 'Captain')}</div>
+      <div class="w-full ${hClass} ${bg} rounded-t-3xl border-t-4 border-white/50 flex flex-col items-center justify-center p-2 shadow-2xl">
+        <div class="text-3xl sm:text-4xl">${rank}</div>
+        <div class="font-display text-2xl sm:text-3xl text-slate-950">${t.score}</div>
+        <div class="text-[11px] font-black text-slate-900">POINTS</div>
+      </div>
+    </div>
+  ` : '<div></div>';
+
+  document.getElementById('podiumStage').innerHTML =
+    card(p2, '🥈', 'h-36 sm:h-44', 'bg-gradient-to-b from-slate-200 to-slate-400') +
+    card(p1, '🥇', 'h-48 sm:h-56', 'bg-gradient-to-b from-amber-300 to-yellow-500') +
+    card(p3, '🥉', 'h-28 sm:h-36', 'bg-gradient-to-b from-amber-600 to-orange-700');
+
+  document.getElementById('podiumRest').innerHTML = sorted.slice(3).map((t, i) => `
+    <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm font-bold text-slate-200">
+      #${i + 4} ${t.mascot} ${escapeHtml(t.name)} — <span class="text-amber-300">${t.score} pts</span>
+    </span>
+  `).join('');
+
+  document.getElementById('podiumModal').classList.remove('hidden');
+  playWinFanfare();
+  launchConfetti(140);
+}
+
+/* ============================================================================
+   9. INITIALIZATION
+   ============================================================================ */
+function renderAll() {
+  renderTeamSetup();
+  renderLeaderboard();
+  renderActiveTeamBanner();
+  populateTieBreakerSelects();
+  renderISpyBoard();
+  updateISpyUI();
+  renderCurrentQuiz();
+}
+
+window.onload = function() {
+  // Build Fairy Lights
+  const fl = document.getElementById('fairyLights');
+  for (let i = 0; i < 28; i++) {
+    const b = document.createElement('div');
+    b.className = 'bulb';
+    fl.appendChild(b);
+  }
+  loadState();
+  renderAll();
+  switchView(state.currentView || 'setup');
+  animateVisuals();
+};
+</script>
+</body>
+</html>
